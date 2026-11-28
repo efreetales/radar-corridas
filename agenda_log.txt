@@ -1,5 +1,5 @@
-Agenda 2026-11-27 (rodou 2026-11-27 22:53)
-Ticket360: 0 de hoje
-Sympla: 69 de hoje (5 páginas, total 75)
-semana.json: 22 de hoje
-Total: 91 {'sympla': 69, 'semana': 22}
+Agenda 2026-11-28 (rodou 2026-11-28 14:29)
+Ticket360: 5 de hoje
+Sympla: 159 de hoje (15 páginas, total 233)
+semana.json: 33 de hoje
+Total: 192 {'sympla': 159, 'semana': 33}
