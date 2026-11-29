@@ -1,34 +1,20 @@
-FALHA Quintal do Tô de Folga | Arena Imperador Sportbar, São Paulo
-FALHA Encontro de Batuqueiros | Galpão Zona Norte, São Paulo
-OK    DONALD – 25 anos | 110, Rua Rodolfo Miranda, Vila Sá Barbosa, Bom Retiro, São Paulo, Regi
-OK    Gipsy Kings | Condomínio São Paulo Headquarters, 22833, Avenida das Nações Unidas, V
-OK    Lobão | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
-OK    Giant Rooks | 694, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sudes
-OK    BNegão | Alameda Nothmann, Bairro da Luz, Bom Retiro, São Paulo, Região Sudeste
-OK    Cristovão Bastos e Rogério Caetano | 1000, Rua Padre Adelino, Belém, São Paulo, Região Sudeste, 03303-000, 
-OK    Vozes Vissungeiras | Rua Pelotas, Paraíso, Vila Mariana, São Paulo, Região Sudeste, 04012-9
-OK    Ivyson | Avenida Paulista, Morro dos Ingleses, Bela Vista, São Paulo, Região Su
-OK    Maria Gadú | Avenida Salim Antônio Curiati, Vila Géa, Campo Grande, São Paulo, Regi
-OK    Renato da Rocinha | 1000, Rua Padre Adelino, Belém, São Paulo, Região Sudeste, 03303-000, 
-OK    Seal – 30 anos de Seal I e II | 1705, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sude
-OK    Babymetal | Espaço Unimed, 795, Rua Tagipuru, Barra Funda, São Paulo, Região Sudes
-OK    Letrux – fim da turnê | 2134, Rua Artur de Azevedo, Jardim Europa, Pinheiros, São Paulo, Regiã
-OK    Over Night 38 anos – Turbo B | Rua Juventus, Parque da Mooca, Mooca, São Paulo, Região Sudeste, 03149
-OK    I Love Encruza | Sesc Pompéia, 93, Rua Clélia, Pompéia, Perdizes, São Paulo, Região Sud
-OK    Netto Brito e Simone Morena | Neo Química Arena, 111, Avenida Miguel Inácio Curi, Vila Carmosina, It
-OK    Piseiro Fest / Washington Brasileiro | Guarapirão Dance, Avenida Guarapiranga, Jardim São Luís, São Paulo, Re
-FALHA Mr Dan, Rick e Ricardinho Lima | Musta Gastro Beach, São Paulo
-FALHA Marvvila | Império Espeto Bar, São Paulo
-FALHA Leandro Sapucahy | Bar Templo, São Paulo
-FALHA Renan Oliveira | NaRua Bar, São Paulo
-FALHA Eduardinho dos Teclados + Máfia do Pisei | Brilho da Lua, São Paulo
-OK    Mistura Fina – A Noite da Elegância | Clube Piratininga, 376, Alameda Barros, Santa Cecília, São Paulo, Regi
-FALHA Eduardinho | Monarca Bar, São Paulo
-OK    Rodrigo Ogi – Crônicas da Cidade Cinza 1 | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
-OK    Thug em São Paulo: Kehlani, Flo, Tyla e  | 272, Avenida São Luís, República, São Paulo, Região Sudeste, 01046-000
-OK    Los Palmeras – Fantastika Bailable | 180, Rua Treze de Maio, Bixiga, Bela Vista, São Paulo, Região Sudeste,
-OK    Febre90s | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo, Região Sud
-OK    Bandaiada | 1838, Rua Cardeal Arcoverde, Vila Madalena, Pinheiros, São Paulo, Regi
-OK    Wav3 + Boli | 317, Rua Quinze de Novembro, Glicério, Sé, São Paulo, Região Sudeste, 
-OK    NAVE – Amine Edge, Ragie Ban e Bapp | Avenida Auro Soares de Moura Andrade, Barra Funda, São Paulo, Região S
-com local: 148  sem local: 8
+FALHA Saulo Fernandes – Amor, Música e Axé | Varanda Estaiada, São Paulo
+FALHA Vou Pro Sereno | NaRua Bar, São Paulo
+OK    Aterciopelados | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo, Região Sud
+OK    KARD | 694, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sudes
+OK    Marquinhos Sensação | Bar do Messias, Rua Major José Marioto Ferreira, Paraisópolis, Vila An
+FALHA Matheusinho, Doce Momento e Kako Chocola | Império Espeto Bar, São Paulo
+OK    XLOV – LATAM Tour II | Vibra São Paulo, 17955, Avenida das Nações Unidas, Granja Julieta, San
+OK    Ayrton Montarroyos | Rua Pelotas, Paraíso, Vila Mariana, São Paulo, Região Sudeste, 04012-9
+FALHA Sandro Luiz – Omolu | Bar Templo, São Paulo
+FALHA Forró Cintura de Mola | Espaço WM, São Paulo
+FALHA Pagode dos Meninos, Samba Tá Aí e Kiaxé | Monarca Bar, São Paulo
+OK    Orquestra Brasileira de Cantores Cegos | Rua Paes Leme, 79, 79A, Rua Pais Leme, Vila Madalena, Pinheiros, São P
+FALHA Washington Brasileiro | Kibexiga Show, São Paulo
+OK    My Dying Bride + Necrot | Fabrique, 1071, Rua Barra Funda, Barra Funda, Santa Cecília, São Paulo
+OK    Corinthians x Grêmio | Avenida Miguel Ignácio Curi, Avenida Miguel Inácio Curi, Vila Campanel
+OK    Pearl Jam (Blue Note) | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Militarie Gun | 110, Rua Rodolfo Miranda, Vila Sá Barbosa, Bom Retiro, São Paulo, Regi
+FALHA Juca Novaes | Bona Casa de Música, São Paulo
+OK    Sinistra | Rua Iguatemi, Vila Olímpia, Itaim Bibi, São Paulo, Região Sudeste, 014
+com local: 81  sem local: 8
