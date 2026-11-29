@@ -1,24 +1,8 @@
 {
- "gerado_em": "2026-11-28T14:29:00-03:00",
+ "gerado_em": "2026-11-28T21:27:54-03:00",
  "data": "2026-11-28",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
-  {
-   "nome": "Um sábado na Vila Flávia: encontro de mulheres na Favela Galeria",
-   "local": "Estação São Bento (Metrô) · saída para a Vila Flávia",
-   "endereco": "Largo São Bento, Centro, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "08:00",
-   "fim_estimado": "09:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/um-sabado-na-vila-flavia-encontro-de-mulheres-na-favela-galeria/3619596",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.543955,
-   "lng": -46.634038
-  },
   {
    "nome": "São Paulo: Tour do Povo guiado pela Neo Química Arena Casa do Corinthi",
    "local": "Neo Química Arena",
@@ -180,54 +164,6 @@
    "lng": -46.639098
   },
   {
-   "nome": "11º Divabética Experience Day - Sentir para Transformar",
-   "local": "Assembleia Legislativa do Estado de São Paulo - Alesp",
-   "endereco": "Avenida Pedro Álvares Cabral, Moema, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "14:00",
-   "fim_estimado": "20:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/11o-divabetica-experience-day-sentir-para-transformar/3606647",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.581118,
-   "lng": -46.658316
-  },
-  {
-   "nome": "5 segredos de fotografia",
-   "local": "R. Aurora, 544",
-   "endereco": "Rua Aurora, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "14:00",
-   "fim_estimado": "20:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/5-segredos-de-fotografia/3662894",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.540577,
-   "lng": -46.641399
-  },
-  {
-   "nome": "CURADOS PARA CURAR - 11ª EDIÇÃO",
-   "local": "Sobreloja - Mercado Monte Alegre",
-   "endereco": "Rua Monte Alegre do Sul, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "14:30",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/curados-para-curar-11a-edicao/3545799",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.442857,
-   "lng": -46.71064
-  },
-  {
    "nome": "3º Aniversário Valentes MC | 2º Medieval Fest",
    "local": "Tarantino Cervejaria",
    "endereco": "Rua Miguel Nelson Bechara, Jardim das Gracas, São Paulo",
@@ -242,22 +178,6 @@
    "regra": "show",
    "lat": -23.506495,
    "lng": -46.682355
-  },
-  {
-   "nome": "Bicho de Pé e Rastapé no Tardes do Canto",
-   "local": "CANTO DA EMA",
-   "endereco": "Avenida Brigadeiro Faria Lima, Pinheiros, São Paulo",
-   "tipo": "festa",
-   "data": "2026-11-28",
-   "inicio": "15:00",
-   "fim_estimado": "19:30",
-   "incerteza_min": 120,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/bicho-de-pe-e-rastape-no-tardes-do-canto/3618071",
-   "origem": "sympla",
-   "regra": "festa",
-   "lat": -23.561955,
-   "lng": -46.694941
   },
   {
    "nome": "28/11 | DeeJazz na Caverna Rock Pinball",
@@ -356,22 +276,6 @@
    "lng": -46.636556
   },
   {
-   "nome": "Festa de aniversário do Meu Amigo Charlie",
-   "local": "Mahau Bar",
-   "endereco": "Rua Professor Atílio Innocenti, São Paulo",
-   "tipo": "festa",
-   "data": "2026-11-28",
-   "inicio": "16:00",
-   "fim_estimado": "19:30",
-   "incerteza_min": 120,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/festa-de-aniversario-do-meu-amigo-charlie/3649384",
-   "origem": "sympla",
-   "regra": "festa",
-   "lat": -23.588949,
-   "lng": -46.681248
-  },
-  {
    "nome": "NAVARANDA do Branco- São Paulo",
    "local": "Espaço L'Atelier",
    "endereco": "Avenida das Nações Unidas, São Paulo",
@@ -468,22 +372,6 @@
    "lng": -46.636412
   },
   {
-   "nome": "O Amor e o Infinito - Canções entre o amor, a natureza e a ausência",
-   "local": "PSICADEIRO -SALA BEATRIZ SEGALL",
-   "endereco": "Rua Doutor Guilherme Bannitz, Itaim Bibi, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "17:00",
-   "fim_estimado": "18:30",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/o-amor-e-o-infinito-cancoes-entre-o-amor-a-natureza-e-a-ausencia/3634466",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.588914,
-   "lng": -46.672399
-  },
-  {
    "nome": "Aulão Two Ases & Moon",
    "local": "Av. Jurema, 767",
    "endereco": "Avenida Jurema, São Paulo",
@@ -530,38 +418,6 @@
    "regra": "teatro",
    "lat": -23.529835,
    "lng": -46.634378
-  },
-  {
-   "nome": "2º Edição Wine Delas",
-   "local": "Empório Jardim das Laranjeiras",
-   "endereco": "Avenida Professora Ida Kolb, Jardim das Laranjeiras - Casa Verde, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "17:00",
-   "fim_estimado": "18:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/2o-edicao-wine-delas/3652464",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.509914,
-   "lng": -46.663084
-  },
-  {
-   "nome": "Samba do Aguidá",
-   "local": "Casa de Francisca",
-   "endereco": "R. Quintino Bocaiúva,22 - 1º andar, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "17:00",
-   "fim_estimado": "18:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/129915",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.548776,
-   "lng": -46.634712
   },
   {
    "nome": "O Mágico de Oz",
@@ -676,86 +532,6 @@
    "lng": -46.600501
   },
   {
-   "nome": "[28/11 - 18h] Festival da Sociedade | O espetáculo de comédia mais com",
-   "local": "Sociedade do Humor",
-   "endereco": "Rua Bela Flor, Vila da Saúde, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "18:00",
-   "fim_estimado": "19:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/28-11-18h-festival-da-sociedade-o-espetaculo-de-comedia-mais-completo-da-cidade/3663348",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.603812,
-   "lng": -46.631789
-  },
-  {
-   "nome": "Casa Um Recebe: Fernando Pedrosa & Convidades",
-   "local": "Casa 1",
-   "endereco": "Rua Adoniran Barbosa, Bela Vista, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "18:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/casa-um-recebe-fernando-pedrosa-convidades/3658314",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.555937,
-   "lng": -46.641461
-  },
-  {
-   "nome": "Sarau Filosófico: Beleza que Inspira Com AnieRafa",
-   "local": "Nova Acrópole - Alto da Lapa",
-   "endereco": "Rua Barão do Amazonas, Alto da Lapa, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "18:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/sarau-filosofico-beleza-que-inspira-com-anierafa/3652133",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.52539,
-   "lng": -46.719222
-  },
-  {
-   "nome": "(STAND-UP GRATUITO) Matinê de Humor - Comédia Stand Up",
-   "local": "Acústico Comedy",
-   "endereco": "Rua da Consolação, Consolação, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "18:00",
-   "fim_estimado": "19:40",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/stand-up-gratuito-matine-de-humor-comedia-stand-up/3664320",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.555849,
-   "lng": -46.663484
-  },
-  {
-   "nome": "Teatro: As Palavras da Nossa Casa | Peça Imersiva inspirada em Ingmar ",
-   "local": "Vila Secreta",
-   "endereco": "Rua Rubi, Aclimação, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "18:00",
-   "fim_estimado": "20:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/teatro-as-palavras-da-nossa-casa-peca-imersiva-inspirada-em-ingmar-bergman/3605140",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.570174,
-   "lng": -46.631171
-  },
-  {
    "nome": "FINAIS - V DESAFIO VEGAS SHOOT BR",
    "local": "CAFÉ COM ARCO",
    "endereco": "Rua João Antônio de Oliveira, MOOCA, São Paulo",
@@ -788,22 +564,6 @@
    "lng": -46.684269
   },
   {
-   "nome": "Sessão 2 - Espetáculo Lona 2026 - Do Vinil ao Streaming: Músicas que M",
-   "local": "Circo Spacial",
-   "endereco": "Avenida Atlântica, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "18:00",
-   "fim_estimado": "20:30",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/sessao-2-espetaculo-lona-2026-do-vinil-ao-streaming-musicas-que-marcaram-epocas/3545526",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.689868,
-   "lng": -46.715762
-  },
-  {
    "nome": "Quintal do Tô de Folga",
    "local": "Arena Imperador Sportbar",
    "endereco": "Arena Imperador Sportbar, São Paulo",
@@ -832,22 +592,6 @@
    "origem": "semana",
    "regra": "festa",
    "sem_local": true
-  },
-  {
-   "nome": "O Vendedor de Sonhos",
-   "local": "Marte Hall",
-   "endereco": "Rua Domingos de Morais, 348, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "18:30",
-   "fim_estimado": "20:15",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/129723",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.580281,
-   "lng": -46.642752
   },
   {
    "nome": "A Fabulosa Casa do Natal Mágico",
@@ -898,22 +642,6 @@
    "lng": -46.640662
   },
   {
-   "nome": "Tributo à Roberto Leal",
-   "local": "Casa de Portugal de São Paulo",
-   "endereco": "Avenida da Liberdade, 602, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "20:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/125936",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.557975,
-   "lng": -46.637276
-  },
-  {
    "nome": "DR - Discutindo A Relação",
    "local": "Teatro Bibi Ferreira",
    "endereco": "Av. Brigadeiro Luiz Antônio, 931, São Paulo",
@@ -928,22 +656,6 @@
    "regra": "teatro",
    "lat": -23.5695,
    "lng": -46.65079
-  },
-  {
-   "nome": "Espetáculo EDIFICARTE 2026",
-   "local": "Igreja Evangélica Edificando em Cristo",
-   "endereco": "Avenida Senador José Ermírio de Moraes, Vila Albertina, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/espetaculo-edificarte-2026/3578519",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.45099,
-   "lng": -46.614901
   },
   {
    "nome": "Forza Meeting - Tokyo Neon Night",
@@ -976,22 +688,6 @@
    "regra": "show",
    "lat": -23.549072,
    "lng": -46.645272
-  },
-  {
-   "nome": "Os Irmãos Urashima Apresentam - A Mansão Urashima",
-   "local": "R. Fidalga, 521",
-   "endereco": "Rua Fidalga, Vila Madalena, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "20:20",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/os-irmaos-urashima-apresentam-a-mansao-urashima/3624854",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.555323,
-   "lng": -46.691002
   },
   {
    "nome": "Trash 80's Vila Olímpia - 28/11",
@@ -1042,22 +738,6 @@
    "lng": -46.652572
   },
   {
-   "nome": "Sábado 19h - Noite da Comedia - Standup no Bixiga Comedy",
-   "local": "Bixiga Comedy Club",
-   "endereco": "Rua Rui Barbosa, Bela Vista, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 30,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/sabado-19h-noite-da-comedia-standup-no-bixiga-comedy/3631578",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.56063,
-   "lng": -46.645268
-  },
-  {
    "nome": "Visagens",
    "local": "A Próxima Companhia",
    "endereco": "Rua Barão de Campinas, Campos Elíseos, São Paulo",
@@ -1074,70 +754,6 @@
    "lng": -46.647585
   },
   {
-   "nome": "COMÉDIA STAND UP - CÁ ENTRE NÓS - SÁBADO",
-   "local": "Lilith Comedy Club",
-   "endereco": "Rua Capitão Pacheco e Chaves, Vila Prudente, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "20:30",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/comedia-stand-up-ca-entre-nos-sabado/3661199",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.581838,
-   "lng": -46.588496
-  },
-  {
-   "nome": "Show Ichariba Choodee - Soukyou Eisa Daiko",
-   "local": "Associação Okinawa Kenjin do Brasil",
-   "endereco": "Rua Doutor Tomas de Lima, Liberdade, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/show-ichariba-choodee-soukyou-eisa-daiko/3642957",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.554314,
-   "lng": -46.632257
-  },
-  {
-   "nome": "Improvisando...",
-   "local": "R. Maj. Diogo, 791",
-   "endereco": "Rua Major Diogo, Bela Vista, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "20:20",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/improvisando/3658631",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.558186,
-   "lng": -46.64255
-  },
-  {
-   "nome": "O SEXTO DIA - Estreia",
-   "local": "R. Conselheiro Ramalho, 673",
-   "endereco": "Rua Conselheiro Ramalho, Bela Vista, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "20:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/o-sexto-dia-estreia/3603212",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.557762,
-   "lng": -46.644246
-  },
-  {
    "nome": "SOPROCONVIDA edição de Novembro",
    "local": "Sopro Escola de Danças",
    "endereco": "Rua Três Mosqueteiros, Santana, São Paulo",
@@ -1152,22 +768,6 @@
    "regra": "show",
    "lat": -23.503174,
    "lng": -46.635434
-  },
-  {
-   "nome": "Deco Machado em Transtorno",
-   "local": "Clube Barbixas de Comédia",
-   "endereco": "Rua Augusta, 1129, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "20:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/125248",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.554357,
-   "lng": -46.655983
   },
   {
    "nome": "Macaco Bong + O Porto @ Cafofo Estelar",
@@ -1314,22 +914,6 @@
    "lng": -46.693847
   },
   {
-   "nome": "Demônios da Garoa | 116 anos do Bar Guanabara - O bar mais antigo de S",
-   "local": "Bar Guanabara",
-   "endereco": "Avenida São João, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "19:00",
-   "fim_estimado": "23:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/demonios-da-garoa-116-anos-do-bar-guanabara-o-bar-mais-antigo-de-sao-paulo/3636769",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.544723,
-   "lng": -46.635798
-  },
-  {
    "nome": "Histórias de Cachorros e Outros Animais",
    "local": "Casa Farofa",
    "endereco": "Rua Treze de Maio, Bela Vista, São Paulo",
@@ -1408,22 +992,6 @@
    "regra": "show",
    "lat": -23.506974,
    "lng": -46.73707
-  },
-  {
-   "nome": "IGOR GUIMARÃES - STAND UP DE HUMOR",
-   "local": "Teatro Fernando Torres",
-   "endereco": "Rua Padre Estevão Pernet, 588, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "22:00",
-   "incerteza_min": 30,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/120790",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.541959,
-   "lng": -46.567142
   },
   {
    "nome": "SEM FREIO - COM DJ SILVÉRIO, DJ VAZ DO BEGA, DJ NATAN RV",
@@ -1522,22 +1090,6 @@
    "lng": -46.656915
   },
   {
-   "nome": "O Peso do Pássaro Morto monólogo inspirado no livro de Aline Bei",
-   "local": "Pequeno Ato",
-   "endereco": "Rua Doutor Teodoro Baima, Centro, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/o-peso-do-passaro-morto-monologo-inspirado-no-livro-de-aline-bei/3638058",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.546646,
-   "lng": -46.646218
-  },
-  {
    "nome": "CENA DE RISO - A Noite de Stand-up Mais Criminosa de São Paulo",
    "local": "Vila Sônia Comedy Club",
    "endereco": "Rua Doutor Manuel Bonilha, Ferreira, São Paulo",
@@ -1586,38 +1138,6 @@
    "lng": -46.656993
   },
   {
-   "nome": "[28/11 - 20h] Wagner Rodrigues apresenta o espetáculo solo de comédia ",
-   "local": "Sociedade do Humor",
-   "endereco": "Rua Bela Flor, Vila da Saúde, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/28-11-20h-wagner-rodrigues-apresenta-o-espetaculo-solo-de-comedia-desventuras-de-um-quarentao/3668727",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.603812,
-   "lng": -46.631789
-  },
-  {
-   "nome": "Renato Scarpin - 7x1 UMA COMÉDIA BOA PRA CACHORRO",
-   "local": "Rua Juventus, 28",
-   "endereco": "Rua Juventus, Parque da Mooca, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/renato-scarpin-7x1-uma-comedia-boa-pra-cachorro/3635603",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.568167,
-   "lng": -46.593516
-  },
-  {
    "nome": "Gui Preto - Stand Up Comedy",
    "local": "Acustico Comedy",
    "endereco": "Rua da Consolação, Consolação, São Paulo",
@@ -1632,38 +1152,6 @@
    "regra": "teatro",
    "lat": -23.555849,
    "lng": -46.663484
-  },
-  {
-   "nome": "Kalotanásia",
-   "local": "Centro Cultural Olido",
-   "endereco": "Avenida São João, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/kalotanasia/3620706",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.543454,
-   "lng": -46.639054
-  },
-  {
-   "nome": "Esse Lugar é o Silêncio (28/11)",
-   "local": "Teatro da Confraria da Paixão",
-   "endereco": "Rua Lopes de Oliveira, Barra Funda, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/esse-lugar-e-o-silencio-28-11/3586899",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.532139,
-   "lng": -46.655758
   },
   {
    "nome": "Ahla Leila",
@@ -1728,22 +1216,6 @@
    "regra": "festa",
    "lat": -23.446081,
    "lng": -46.71553
-  },
-  {
-   "nome": "Entre Dois Mundos",
-   "local": "Teatro Studio Heleny Guariba",
-   "endereco": "Praça Franklin Roosevelt, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "20:00",
-   "fim_estimado": "21:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/entre-dois-mundos/3571825",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.548541,
-   "lng": -46.646247
   },
   {
    "nome": "Gipsy Kings",
@@ -1856,8 +1328,8 @@
    "fonte": "https://www.soundquest.com.br/agenda/sp/2026-11",
    "origem": "semana",
    "regra": "show",
-   "lat": -23.559882,
-   "lng": -46.658073,
+   "lat": -23.561817,
+   "lng": -46.655932,
    "local_aproximado": true
   },
   {
@@ -1973,22 +1445,6 @@
    "lng": -46.65079
   },
   {
-   "nome": "Sérgio Mallandro Stand Up Comedy - 45 anos de Mallandragem",
-   "local": "Teatro Raposo Shopping- Sala Bibi Ferreira",
-   "endereco": "Rodovia Raposo Tavares,0 - km 14,5, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "21:00",
-   "fim_estimado": "23:00",
-   "incerteza_min": 30,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/129097",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.588123,
-   "lng": -46.753772
-  },
-  {
    "nome": "ORAN ETKIN no JazzB (SÁBADO 28/NOV/26)",
    "local": "JazzB",
    "endereco": "Rua General Jardim, Vila Buarque, São Paulo",
@@ -2021,38 +1477,6 @@
    "lng": -46.69006
   },
   {
-   "nome": "CLAUDIA HELENA em MEDICADA - Show de Comédia",
-   "local": "Violeta Comedy Bar",
-   "endereco": "Rua Augusta, Consolação, São Paulo",
-   "tipo": "teatro",
-   "data": "2026-11-28",
-   "inicio": "21:00",
-   "fim_estimado": "23:00",
-   "incerteza_min": 30,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/claudia-helena-em-medicada-show-de-comedia/3603716",
-   "origem": "sympla",
-   "regra": "teatro",
-   "lat": -23.555887,
-   "lng": -46.657313
-  },
-  {
-   "nome": "RAFAEL ALBINO - NINGUÉM SABE O QUE TÁ FAZENDO",
-   "local": "Bixiga Comedy Club",
-   "endereco": "Rua Rui Barbosa, Bela Vista, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "21:00",
-   "fim_estimado": "22:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/rafael-albino-ninguem-sabe-o-que-ta-fazendo/3617742",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.56063,
-   "lng": -46.645268
-  },
-  {
    "nome": "FIL SANTOS em TETO PRETO - STAND UP COMEDY",
    "local": "Hamsa Comedy",
    "endereco": "Avenida Águia de Haia, Parque Paineiras, São Paulo",
@@ -2067,6 +1491,22 @@
    "regra": "teatro",
    "lat": -23.534298,
    "lng": -46.473927
+  },
+  {
+   "nome": "A Noiva Dia 28/11 ás 21h",
+   "local": "Espaço Candeia",
+   "endereco": "Rua Ponta Porã, Vila Ipojuca, São Paulo",
+   "tipo": "show",
+   "data": "2026-11-28",
+   "inicio": "21:00",
+   "fim_estimado": "22:30",
+   "incerteza_min": 45,
+   "publico_estimado": null,
+   "fonte": "https://www.sympla.com.br/evento/a-noiva-dia-28-11-as-21h/3653181",
+   "origem": "sympla",
+   "regra": "show",
+   "lat": -23.535471,
+   "lng": -46.708874
   },
   {
    "nome": "32 Dentes - Teatro",
@@ -2117,22 +1557,6 @@
    "lng": -46.645268
   },
   {
-   "nome": "Letrux - encerramento da turnê SadSexySillySongs",
-   "local": "Casa Natura Musical",
-   "endereco": "Rua Artur de Azevedo, 2134, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "21:00",
-   "fim_estimado": "22:45",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://bileto.sympla.com.br/event/127981",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.567799,
-   "lng": -46.690882
-  },
-  {
    "nome": "SHOW PORPETONE - EPIDEMIA DE RISOS",
    "local": "Shopping Metrô Tatuapé",
    "endereco": "Rua Domingos Agostim, TATUAPÉ, São Paulo",
@@ -2179,6 +1603,22 @@
    "regra": "show",
    "lat": -23.567584,
    "lng": -46.69421
+  },
+  {
+   "nome": "Demônios da Garoa | 116 anos do Bar Guanabara - O bar mais antigo de S",
+   "local": "Bar Guanabara",
+   "endereco": "Avenida São João, São Paulo",
+   "tipo": "show",
+   "data": "2026-11-28",
+   "inicio": "21:00",
+   "fim_estimado": "23:00",
+   "incerteza_min": 45,
+   "publico_estimado": null,
+   "fonte": "https://www.sympla.com.br/evento/demonios-da-garoa-116-anos-do-bar-guanabara-o-bar-mais-antigo-de-sao-paulo/3636769",
+   "origem": "sympla",
+   "regra": "show",
+   "lat": -23.544723,
+   "lng": -46.635798
   },
   {
    "nome": "OSCAR FILHO, VICTOR AHMAR e FELIPE BRANCO no MOEMA COMEDY NIGHT",
@@ -2290,8 +1730,8 @@
    "fonte": "https://agendaeletronica.com.br/",
    "origem": "semana",
    "regra": "festa",
-   "lat": -23.573379,
-   "lng": -46.588156,
+   "lat": -23.573907,
+   "lng": -46.587662,
    "local_aproximado": true
   },
   {
@@ -2357,22 +1797,6 @@
    "regra": "show",
    "lat": -23.543128,
    "lng": -46.634917
-  },
-  {
-   "nome": "Bicho de Pé e Rastapé no Canto da Ema",
-   "local": "CANTO DA EMA",
-   "endereco": "Avenida Brigadeiro Faria Lima, Pinheiros, São Paulo",
-   "tipo": "festa",
-   "data": "2026-11-28",
-   "inicio": "22:00",
-   "fim_estimado": "04:00",
-   "incerteza_min": 120,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/bicho-de-pe-e-rastape-no-canto-da-ema/3663319",
-   "origem": "sympla",
-   "regra": "festa",
-   "lat": -23.561955,
-   "lng": -46.694941
   },
   {
    "nome": "Farrafunk 2000",
@@ -2565,6 +1989,22 @@
    "regra": "teatro",
    "lat": -23.603812,
    "lng": -46.631789
+  },
+  {
+   "nome": "Bicho de Pé e Rastapé no Canto da Ema",
+   "local": "CANTO DA EMA",
+   "endereco": "Avenida Brigadeiro Faria Lima, Pinheiros, São Paulo",
+   "tipo": "festa",
+   "data": "2026-11-28",
+   "inicio": "22:00",
+   "fim_estimado": "04:00",
+   "incerteza_min": 120,
+   "publico_estimado": null,
+   "fonte": "https://www.sympla.com.br/evento/bicho-de-pe-e-rastape-no-canto-da-ema/3663319",
+   "origem": "sympla",
+   "regra": "festa",
+   "lat": -23.561955,
+   "lng": -46.694941
   },
   {
    "nome": "ESQUENTA DO PISEIRO",
@@ -2945,22 +2385,6 @@
    "lng": -46.64669
   },
   {
-   "nome": "SAB 28 DE NOV - ALOKADÃO OPENBAR - MEGA CONEXÃO 3 BOATES (Cópia)",
-   "local": "Aloka Club",
-   "endereco": "Rua Frei Caneca, Consolação, São Paulo",
-   "tipo": "show",
-   "data": "2026-11-28",
-   "inicio": "23:00",
-   "fim_estimado": "05:00",
-   "incerteza_min": 45,
-   "publico_estimado": null,
-   "fonte": "https://www.sympla.com.br/evento/sab-28-de-nov-alokadao-openbar-mega-conexao-3-boates-copia/3663615",
-   "origem": "sympla",
-   "regra": "show",
-   "lat": -23.554945,
-   "lng": -46.655888
-  },
-  {
    "nome": "Sábado 23H - Festival 33 Risos - Stand up comedy no Bixiga Comedy",
    "local": "Bixiga Comedy Club",
    "endereco": "Rua Rui Barbosa, Bela Vista, São Paulo",
@@ -3075,7 +2499,7 @@
   }
  ],
  "geocodificacao": {
-  "com_local": 184,
+  "com_local": 148,
   "sem_local": 8
  }
 }

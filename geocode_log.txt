@@ -7,7 +7,7 @@ OK    Giant Rooks | 694, Avenida Francisco Matarazzo, Barra Funda, São Paulo, R
 OK    BNegão | Alameda Nothmann, Bairro da Luz, Bom Retiro, São Paulo, Região Sudeste
 OK    Cristovão Bastos e Rogério Caetano | 1000, Rua Padre Adelino, Belém, São Paulo, Região Sudeste, 03303-000, 
 OK    Vozes Vissungeiras | Rua Pelotas, Paraíso, Vila Mariana, São Paulo, Região Sudeste, 04012-9
-OK    Ivyson | Avenida Paulista, Bela Vista, Consolação, São Paulo, Região Sudeste, 0
+OK    Ivyson | Avenida Paulista, Morro dos Ingleses, Bela Vista, São Paulo, Região Su
 OK    Maria Gadú | Avenida Salim Antônio Curiati, Vila Géa, Campo Grande, São Paulo, Regi
 OK    Renato da Rocinha | 1000, Rua Padre Adelino, Belém, São Paulo, Região Sudeste, 03303-000, 
 OK    Seal – 30 anos de Seal I e II | 1705, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sude
@@ -31,4 +31,4 @@ OK    Febre90s | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo,
 OK    Bandaiada | 1838, Rua Cardeal Arcoverde, Vila Madalena, Pinheiros, São Paulo, Regi
 OK    Wav3 + Boli | 317, Rua Quinze de Novembro, Glicério, Sé, São Paulo, Região Sudeste, 
 OK    NAVE – Amine Edge, Ragie Ban e Bapp | Avenida Auro Soares de Moura Andrade, Barra Funda, São Paulo, Região S
-com local: 184  sem local: 8
+com local: 148  sem local: 8
