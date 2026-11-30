@@ -14,7 +14,8 @@ FALHA Washington Brasileiro | Kibexiga Show, São Paulo
 OK    My Dying Bride + Necrot | Fabrique, 1071, Rua Barra Funda, Barra Funda, Santa Cecília, São Paulo
 OK    Corinthians x Grêmio | Avenida Miguel Ignácio Curi, Avenida Miguel Inácio Curi, Vila Campanel
 OK    Pearl Jam (Blue Note) | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Tiê | Bourbon Street Music Club, 127, Rua dos Chanés, Indianópolis, Moema, S
 OK    Militarie Gun | 110, Rua Rodolfo Miranda, Vila Sá Barbosa, Bom Retiro, São Paulo, Regi
 FALHA Juca Novaes | Bona Casa de Música, São Paulo
 OK    Sinistra | Rua Iguatemi, Vila Olímpia, Itaim Bibi, São Paulo, Região Sudeste, 014
-com local: 81  sem local: 8
+com local: 43  sem local: 8
