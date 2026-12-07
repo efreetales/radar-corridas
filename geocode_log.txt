@@ -1,1 +1,1 @@
-com local: 89  sem local: 0
+com local: 30  sem local: 0
