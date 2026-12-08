@@ -449,17 +449,15 @@ class MainActivity : AppCompatActivity() {
         row.addView(statusText)
         card.addView(row)
 
-        activateBtn = MaterialButton(this).apply {
+        activateBtn = primaryButton("").apply {
             setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         }
         card.addView(activateBtn, matchWrap(top = 12))
 
-        card.addView(text(
-            "Em Acessibilidade, procure \"Radar Corridas\" (às vezes dentro de \"Apps instalados\") e ative.\n\n" +
+        explica(card, "Em Acessibilidade, procure \"Radar Corridas\" e ative.",
+            "Às vezes ele fica dentro de \"Apps instalados\".\n\n" +
                 "Se a opção aparecer bloqueada: abra Configurações {chevron} Apps {chevron} Radar Corridas {chevron} menu de três pontinhos {chevron} " +
-                "\"Permitir configurações restritas\" e tente de novo.",
-            13f, Ui.MUTED
-        ).apply { setPadding(0, dp(8), 0, 0) })
+                "\"Permitir configurações restritas\" e tente de novo.")
 
         val testBtn = outlinedButton("Testar cartão na tela").apply {
             setOnClickListener {
@@ -785,12 +783,10 @@ class MainActivity : AppCompatActivity() {
             setOnCheckedChangeListener { _, checked -> prefs.trackTrips = checked }
         }
         card.addView(sw, matchWrap())
-        card.addView(text(
+        explica(card, "Grava o percurso e os tempos de cada corrida aceita.",
             "Quando você aceita uma corrida, o Radar liga o GPS e grava o percurso e os tempos: " +
                 "do aceite até chegar ao passageiro, a espera, a viagem até o destino. " +
-                "O GPS desliga sozinho quando a Uber volta para a tela inicial.",
-            12f, Ui.MUTED
-        ))
+                "O GPS desliga sozinho quando a Uber volta para a tela inicial.")
         // Voz para o passageiro (página própria): um cartão por assunto, o ajuste fino no Avançado
         val V = "Voz com o passageiro"
         card = cartao(V)
@@ -829,8 +825,8 @@ class MainActivity : AppCompatActivity() {
             row.addView(outlinedButton("Ouvir").apply { setIconResource(R.drawable.ic_volume_up); iconTint = ColorStateList.valueOf(Ui.ACCENT)
                 iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START; setOnClickListener { ed.clearFocus(); ouvir() } },
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { rightMargin = dp(6) })
-            row.addView(MaterialButton(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
-                text = "Restaurar"; setTextColor(Ui.MUTED); setIconResource(R.drawable.ic_undo); iconTint = ColorStateList.valueOf(Ui.MUTED)
+            row.addView(textButton("Restaurar").apply {
+                setIconResource(R.drawable.ic_undo); iconTint = ColorStateList.valueOf(Ui.MUTED)
                 iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START; setOnClickListener { ed.setText(padrao) } },
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { leftMargin = dp(6) })
             alvo.addView(row, matchWrap(top = 8))
@@ -844,8 +840,7 @@ class MainActivity : AppCompatActivity() {
 
         // Voz e volume
         card = cartao(V, "Voz e volume")
-        card.addView(MaterialButton(this).apply {
-            text = "Ouvir exemplo"
+        card.addView(primaryButton("Ouvir exemplo").apply {
             setIconResource(R.drawable.ic_volume_up); iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
             setOnClickListener { Voz.inicio(this@MainActivity, "Ana", "Avenida Paulista, 1000, Bela Vista") }
         }, matchWrap())
@@ -932,10 +927,9 @@ class MainActivity : AppCompatActivity() {
         }
         card.addView(vozBtn, matchWrap(top = 8))
         card = permCard
-        tripChecklist = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(10), 0, 0) }
+        tripChecklist = text("", 15f, Ui.TEXT).apply { setPadding(0, dp(12), 0, dp(4)); setLineSpacing(dp(6).toFloat(), 1f) }
         card.addView(tripChecklist)
-        tripPermBtn = MaterialButton(this).apply {
-            isAllCaps = false
+        tripPermBtn = primaryButton("").apply {
             setOnClickListener { nextPermissionStep() }
         }
         card.addView(tripPermBtn, matchWrap(top = 8))
@@ -971,13 +965,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateTripChecklist() {
         if (!::tripChecklist.isInitialized) return
-        fun mark(ok: Boolean) = if (ok) "{check}" else "{x}"
-        tripChecklist.text = Icones.texto(this, listOf(
-            "${mark(hasLocation())} Localização precisa",
-            "${mark(hasBackgroundLocation())} Localização \"o tempo todo\"",
-            "${mark(hasNotifications())} Notificações (aviso de GPS ligado)",
-            "${mark(batteryFree())} Sem restrição de bateria"
-        ).joinToString("\n"), tripChecklist.textSize)
+        // feito: círculo com check na cor de destaque; falta: círculo vazio, discreto
+        val itens = listOf(
+            hasLocation() to "Localização precisa",
+            hasBackgroundLocation() to "Localização \"o tempo todo\"",
+            hasNotifications() to "Notificações (aviso de GPS ligado)",
+            batteryFree() to "Sem restrição de bateria"
+        )
+        val sb = android.text.SpannableStringBuilder()
+        itens.forEachIndexed { i, (ok, nome) ->
+            if (i > 0) sb.append("\n")
+            sb.append(Icones.texto(this, if (ok) "{check_circle}" else "{circle}", tripChecklist.textSize, if (ok) Ui.ACCENT else Ui.MUTED))
+            sb.append("  ").append(nome)
+        }
+        tripChecklist.text = sb
         val done = hasLocation() && hasBackgroundLocation() && hasNotifications() && batteryFree()
         tripPermBtn.text = if (done) "Tudo pronto" else "Liberar próxima permissão"
         tripPermBtn.isEnabled = !done
@@ -1244,10 +1245,7 @@ class MainActivity : AppCompatActivity() {
             val aud = e.audience?.let { " · ~$it pessoas" } ?: ""
             box.addView(text("${e.place}\n${start}saída ~${Spot.hhmm(e.endMin)}$aud", 13f, Ui.MUTED))
             if (e.lat != null && e.lng != null) {
-                box.addView(MaterialButton(this).apply {
-                    text = "Ir com Waze"
-                    isAllCaps = false
-                    makeTall(this)
+                box.addView(primaryButton("Ir com Waze").apply {
                     setOnClickListener { Nav.waze(this@MainActivity, e.lat!!, e.lng!!) }
                 }, matchWrap(top = 6))
             } else {
@@ -1293,9 +1291,7 @@ class MainActivity : AppCompatActivity() {
         }
         card.addView(star, matchWrap())
 
-        card.addView(MaterialButton(this).apply {
-            text = "Adicionar ponto onde estou agora"
-            isAllCaps = false
+        card.addView(primaryButton("Adicionar ponto onde estou agora").apply {
             setOnClickListener { addSpotHere() }
         }, matchWrap(top = 8))
         card.addView(outlinedButton("Adicionar por endereço").apply {
@@ -1359,17 +1355,10 @@ class MainActivity : AppCompatActivity() {
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             box.addView(row, matchWrap(top = 4))
             val go = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            go.addView(MaterialButton(this).apply {
-                text = "Ir com Waze"
-                isAllCaps = false
-                makeTall(this)
+            go.addView(primaryButton("Ir com Waze").apply {
                 setOnClickListener { Nav.waze(this@MainActivity, sp.lat, sp.lng) }
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { rightMargin = dp(6) })
-            go.addView(MaterialButton(this).apply {
-                text = "Ir com Uber"
-                isAllCaps = false
-                makeTall(this)
-                setBackgroundColor(Color.parseColor("#2A3441"))
+            go.addView(outlinedButton("Ir com Uber").apply {
                 setOnClickListener { Nav.uber(this@MainActivity, sp.lat, sp.lng, sp.name) }
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             box.addView(go, matchWrap(top = 4))
@@ -1857,7 +1846,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Uma linha de explicação; o texto longo só aparece ao tocar em "Saiba mais". */
     private fun explica(card: LinearLayout, linha: String, mais: String? = null) {
-        card.addView(text(linha, 12f, Ui.MUTED).apply { setPadding(0, dp(2), 0, 0) })
+        card.addView(text(linha, 12f, Ui.MUTED).apply { setPadding(0, dp(if (card.childCount > 0 && card.getChildAt(card.childCount - 1) is MaterialButton) 10 else 2), 0, 0) })
         if (mais == null) return
         val detalhe = text(mais, 12f, Ui.MUTED).apply { setPadding(0, dp(8), 0, 0); visibility = View.GONE }
         val link = text("Saiba mais", 15f, Ui.ACCENT, bold = true).apply {
@@ -1981,6 +1970,22 @@ class MainActivity : AppCompatActivity() {
         setTextColor(color)
         if (bold) typeface = Typeface.DEFAULT_BOLD
     }
+
+    // Três papéis de botão, sempre os mesmos:
+    //  principal (cheio, cor de destaque): a ação mais importante da tela/cartão, no máximo um por cartão;
+    //  secundário (contorno): outras ações;
+    //  texto (sem fundo, discreto): ações de desfazer ou pouco usadas.
+    private fun primaryButton(label: String) = MaterialButton(this).apply {
+        text = label
+        makeTall(this)
+    }
+
+    private fun textButton(label: String) =
+        MaterialButton(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
+            text = label
+            setTextColor(Ui.MUTED)
+            makeTall(this)
+        }
 
     private fun outlinedButton(label: String) =
         MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {

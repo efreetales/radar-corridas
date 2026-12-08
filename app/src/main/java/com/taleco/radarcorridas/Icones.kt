@@ -23,7 +23,7 @@ object Icones {
         "camera" to R.drawable.ic_radar, "navigation" to R.drawable.ic_near_me,
         "lock" to R.drawable.ic_lock, "lock_open" to R.drawable.ic_lock_open, "mobile" to R.drawable.ic_mobile,
         "volume" to R.drawable.ic_volume_up, "chevron" to R.drawable.ic_chevron_right, "like" to R.drawable.ic_thumb_up,
-        "check_circle" to R.drawable.ic_check_circle, "pin" to R.drawable.ic_location_on,
+        "check_circle" to R.drawable.ic_check_circle, "circle" to R.drawable.ic_circle, "pin" to R.drawable.ic_location_on,
         // eventos (Events.icon)
         "theater_comedy" to R.drawable.ic_theater_comedy, "music_note" to R.drawable.ic_music_note, "sports_soccer" to R.drawable.ic_sports_soccer,
         "church" to R.drawable.ic_church, "school" to R.drawable.ic_school, "confirmation_number" to R.drawable.ic_confirmation_number,
