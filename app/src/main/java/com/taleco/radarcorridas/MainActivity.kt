@@ -261,7 +261,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
-            background = rounded(Ui.SURFACE, 20f).apply { setStroke(dp(2), Ui.ACCENT) }
+            background = rounded(Ui.SURFACE, 20f)   // sem contorno: o destaque fica com o status
             minimumHeight = dp(76)
             visibility = View.GONE
         }
@@ -282,13 +282,39 @@ class MainActivity : AppCompatActivity() {
         atualizCard = up; atualizSub = upSub
         col.addView(up, matchWrap(top = 12))
 
+        // Resumo do dia: o que o motorista quer ver ao abrir o app
+        col.addView(text("HOJE", 13f, Ui.MUTED, bold = true).apply {
+            letterSpacing = 0.06f
+            setPadding(dp(4), dp(24), 0, dp(10))
+        })
+        val hoje = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(8), dp(18), dp(8), dp(18))
+            background = rounded(Ui.SURFACE, 20f)
+        }
+        ripple(hoje)
+        hoje.setOnClickListener { abrir("Histórico de ofertas") }
+        fun numero(rotulo: String): TextView {
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
+            val v = text("0", 26f, Ui.TEXT, bold = true).apply { gravity = Gravity.CENTER }
+            box.addView(v)
+            box.addView(text(rotulo, 13f, Ui.MUTED).apply { gravity = Gravity.CENTER })
+            hoje.addView(box, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            return v
+        }
+        hojeOfertas = numero("ofertas")
+        hojeCorridas = numero("corridas")
+        hojeGanho = numero("recebido")
+        col.addView(hoje, matchWrap())
+
+        // Só "Seu trabalho" fica em grade (é o que se abre todo dia); o resto vira lista, mais leve
         for ((grupo, titulo) in listOf("trabalho" to "Seu trabalho", "rua" to "Na rua", "ganhos" to "Ganhos e custos", "ajustes" to "Ajustes")) {
             col.addView(text(titulo.uppercase(), 13f, Ui.MUTED, bold = true).apply {
                 letterSpacing = 0.06f
                 setPadding(dp(4), dp(24), 0, dp(10))
             })
             val keys = pages.filter { it.value.grupo == grupo }.keys.toList()
-            if (grupo == "ajustes") { col.addView(listCard(keys), matchWrap()); continue }
+            if (grupo != "trabalho") { col.addView(listCard(keys), matchWrap()); continue }
             // Grade de 2 colunas, todos os cards com a mesma altura
             keys.chunked(2).forEachIndexed { i, par ->
                 val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -318,6 +344,28 @@ class MainActivity : AppCompatActivity() {
             }
         })
         return col
+    }
+
+    private var hojeOfertas: TextView? = null
+    private var hojeCorridas: TextView? = null
+    private var hojeGanho: TextView? = null
+
+    /** Conta as ofertas e corridas de hoje nos arquivos do próprio app. */
+    private fun atualizarHoje() {
+        val dia = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+        fun linhas(f: java.io.File) = try { if (f.exists()) f.readLines().drop(1) else emptyList() } catch (_: Exception) { emptyList() }
+        val ofertas = linhas(OfferLog.offersFile(this)).count { it.startsWith(dia) }
+        var corridas = 0
+        var ganho = 0.0
+        for (l in linhas(TripLog.tripsFile(this))) {
+            val c = l.split(';')
+            if (c.size < 19 || !c[6].startsWith(dia) || !c[18].contains("concluída")) continue
+            corridas++
+            ganho += c[3].replace(".", "").replace(',', '.').toDoubleOrNull() ?: 0.0
+        }
+        hojeOfertas?.text = ofertas.toString()
+        hojeCorridas?.text = corridas.toString()
+        hojeGanho?.text = "R$ " + String.format(java.util.Locale("pt", "BR"), "%,.0f", ganho)
     }
 
     private fun mostrarAtualizacao() {
@@ -422,6 +470,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateStatus()
+        atualizarHoje()
         Atualizacao.conferir(this) { mostrarAtualizacao() }
         updateCount()
         updateTripChecklist()
