@@ -623,14 +623,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun buildAppearance(col: LinearLayout) {
-        val card = section(col, "Aparência")
-
-        card.addView(text("Tema", 14f, Ui.TEXT))
+        val A = "Aparência"
+        var card = cartao(A, "Tema do app")
         val tg = MaterialButtonToggleGroup(this).apply { isSingleSelection = true; isSelectionRequired = true }
         val temas = listOf("auto" to "Celular", "claro" to "Claro", "escuro" to "Escuro")
         val tIds = mutableMapOf<Int, String>()
         for ((k, l) in temas) {
-            val b = outlinedButton(l).apply { id = View.generateViewId() }
+            val b = opcao(l)
             tIds[b.id] = k
             tg.addView(b, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             if (prefs.tema == k) tg.check(b.id)
@@ -639,17 +638,18 @@ class MainActivity : AppCompatActivity() {
             val k = tIds[id] ?: return@addOnButtonCheckedListener
             if (on && k != prefs.tema) { prefs.tema = k; androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(Ui.modo(this)); recreate() }
         }
-        card.addView(tg, matchWrap(top = 6))
-        card.addView(text("O card da oferta e os avisos sobre a Uber ficam sempre escuros, para ler bem em cima do mapa.", 12f, Ui.MUTED).apply { setPadding(0, 0, 0, dp(14)) })
+        card.addView(tg, matchWrap())
+        explica(card, "O card da oferta e os avisos ficam sempre escuros, para ler bem em cima do mapa.")
 
-        card.addView(text("Posição do card", 14f, Ui.TEXT))
+        card = cartao(A, "Card da oferta")
+        card.addView(text("Posição na tela", 15f, Ui.TEXT, bold = true))
         val group = MaterialButtonToggleGroup(this).apply {
             isSingleSelection = true
             isSelectionRequired = true
         }
         val ids = mutableMapOf<Int, CardPosition>()
         for (p in CardPosition.values()) {
-            val b = outlinedButton(p.label).apply { id = View.generateViewId() }
+            val b = opcao(p.label)
             ids[b.id] = p
             group.addView(b, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             if (p == prefs.position) group.check(b.id)
@@ -659,7 +659,7 @@ class MainActivity : AppCompatActivity() {
         }
         card.addView(group, matchWrap(top = 6))
 
-        val opLabel = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(14), 0, 0) }
+        val opLabel = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(18), 0, 0) }
         card.addView(opLabel)
         fun setOpLabel(v: Float) { opLabel.text = "Opacidade do card: ${(v * 100).roundToInt()}%" }
         setOpLabel(prefs.opacity)
@@ -685,8 +685,10 @@ class MainActivity : AppCompatActivity() {
                 RadarService.instance?.refreshBubble()
             }
         }
-        card.addView(bubble, matchWrap(top = 6))
-        val bLabel = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(10), 0, 0) }
+        card = cartao(A, "Bolinha R")
+        card.addView(bubble, matchWrap())
+        explica(card, "Fica sobre a tela, mostra que o Radar está ligado e abre o app com um toque. Arraste para mudar de lugar.")
+        val bLabel = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) }
         card.addView(bLabel)
         fun setB(v: Float) { bLabel.text = "Opacidade da bolinha R: ${(v * 100).roundToInt()}%" }
         setB(prefs.bubbleOpacity)
@@ -696,10 +698,15 @@ class MainActivity : AppCompatActivity() {
             thumbTintList = ColorStateList.valueOf(Color.WHITE)
             addOnChangeListener { _, v, fromUser -> prefs.bubbleOpacity = v; setB(v); if (fromUser) RadarService.instance?.refreshBubble() }
         }, matchWrap())
-        card.addView(text(
-            "O botão fica sobre a tela, mostra que o radar está ligado e abre esta tela com um toque. Arraste para mudar de lugar.",
-            12f, Ui.MUTED
-        ))
+    }
+
+    /** Opção de um grupo de escolha única: a escolhida fica cheia na cor de destaque, as outras só com contorno. */
+    private fun opcao(label: String) = outlinedButton(label).apply {
+        id = View.generateViewId()
+        isCheckable = true
+        val st = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+        backgroundTintList = ColorStateList(st, intArrayOf(Ui.ACCENT, Color.TRANSPARENT))
+        setTextColor(ColorStateList(st, intArrayOf(Ui.BG, Ui.ACCENT)))
     }
 
     private fun buildData(col: LinearLayout) {
@@ -922,7 +929,7 @@ class MainActivity : AppCompatActivity() {
         subtitulo(card, "Canal do áudio")
         val canal = MaterialButtonToggleGroup(this).apply { isSingleSelection = true; isSelectionRequired = true }
         val canais = listOf("navegacao" to "Navegação", "assistente" to "Assistente", "midia" to "Mídia")
-        val bCanal = canais.map { (k, nome) -> k to outlinedButton(nome).apply { id = View.generateViewId(); setPadding(dp(4), paddingTop, dp(4), paddingBottom) } }
+        val bCanal = canais.map { (k, nome) -> k to opcao(nome).apply { setPadding(dp(4), paddingTop, dp(4), paddingBottom) } }
         bCanal.forEach { (_, b) -> canal.addView(b, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)) }
         canal.check((bCanal.firstOrNull { it.first == prefs.voiceChannel } ?: bCanal[0]).second.id)
         canal.addOnButtonCheckedListener { _, id, on -> if (on) bCanal.firstOrNull { it.second.id == id }?.let { prefs.voiceChannel = it.first } }
@@ -1088,8 +1095,7 @@ class MainActivity : AppCompatActivity() {
             }
             val ids = mutableMapOf<Int, Int>()
             for (lim in listOf(30, 40, 50, 60, 70, 80, 90)) {
-                val b = outlinedButton("$lim").apply {
-                    id = View.generateViewId()
+                val b = opcao("$lim").apply {
                     minWidth = 0
                     minimumWidth = 0
                     setPadding(0, 0, 0, 0)
@@ -1561,8 +1567,7 @@ class MainActivity : AppCompatActivity() {
         }
         val radiusIds = mutableMapOf<Int, Int>()
         for (r in radii) {
-            val b = outlinedButton(if (r >= 1000) "${r / 1000} km" else "$r m").apply {
-                id = View.generateViewId()
+            val b = opcao(if (r >= 1000) "${r / 1000} km" else "$r m").apply {
                 minWidth = 0
                 minimumWidth = 0
                 setPadding(0, 0, 0, 0)
@@ -1895,7 +1900,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Uma linha de explicação; o texto longo só aparece ao tocar em "Saiba mais". */
     private fun explica(card: LinearLayout, linha: String, mais: String? = null) {
-        card.addView(text(linha, 12f, Ui.MUTED).apply { setPadding(0, dp(if (card.childCount > 0 && card.getChildAt(card.childCount - 1) is MaterialButton) 10 else 2), 0, 0) })
+        card.addView(text(linha, 12f, Ui.MUTED).apply { setPadding(0, dp(if (card.childCount > 0 && card.getChildAt(card.childCount - 1).let { it is MaterialButton || it is MaterialButtonToggleGroup }) 10 else 2), 0, 0) })
         if (mais == null) return
         val detalhe = text(mais, 12f, Ui.MUTED).apply { setPadding(0, dp(8), 0, 0); visibility = View.GONE }
         val link = text("Saiba mais", 15f, Ui.ACCENT, bold = true).apply {
