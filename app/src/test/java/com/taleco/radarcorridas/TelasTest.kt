@@ -44,6 +44,12 @@ class TelasTest {
             val m = MainActivity::class.java.getDeclaredMethod("showPage", String::class.java); m.isAccessible = true
             m.invoke(a, k)
             shot(scroll.getChildAt(0), "${n}_$tema")
+            // Páginas com bloco Avançado: também um print com ele aberto
+            val abertos = ArrayList<View>().also { scroll.getChildAt(0).findViewsWithText(it, "Avançado", View.FIND_VIEWS_WITH_TEXT) }
+            if (abertos.isNotEmpty()) {
+                abertos.forEach { (it.parent?.parent as? View)?.performClick() }
+                shot(scroll.getChildAt(0), "${n}_avancado_$tema")
+            }
         }
         try { c.pause().stop().destroy() } catch (_: Throwable) { }
     }

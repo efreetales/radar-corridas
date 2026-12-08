@@ -791,22 +791,24 @@ class MainActivity : AppCompatActivity() {
                 "O GPS desliga sozinho quando a Uber volta para a tela inicial.",
             12f, Ui.MUTED
         ))
-        // Voz para o passageiro (página própria)
-        card = section(col, "Voz com o passageiro")
+        // Voz para o passageiro (página própria): um cartão por assunto, o ajuste fino no Avançado
+        val V = "Voz com o passageiro"
+        card = cartao(V)
         card.addView(SwitchMaterial(this).apply {
             text = "Falar com o passageiro"
             setTextColor(Ui.TEXT)
             isChecked = prefs.talkToPassenger
             setOnCheckedChangeListener { _, checked -> prefs.talkToPassenger = checked }
-        }, matchWrap(top = 14))
-        card.addView(text(
-            "O Radar fala com o passageiro quando ele embarca e quando o carro chega perto do destino. " +
-                "Sai pelo som do carro quando o celular está conectado por Bluetooth ou Android Auto, abaixando a música enquanto fala.",
-            12f, Ui.MUTED
-        ))
+        }, matchWrap())
+        explica(card, "Fala quando ele embarca e quando o carro chega ao destino.",
+            "Sai pelo som do carro quando o celular está conectado por Bluetooth ou Android Auto, abaixando a música enquanto fala.")
+
         // Textos da voz (editáveis)
-        fun editor(titulo: String, atual: String, padrao: String, salvar: (String) -> Unit, ouvir: () -> Unit) {
-            card.addView(text(titulo, 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) })
+        card = cartao(V, "O que a voz fala")
+        explica(card, "{nome} vira o primeiro nome do passageiro e {rua}, a rua do destino.",
+            "Tire ou ponha vírgulas para mudar as pausas e use ! para uma fala mais animada.")
+        fun editor(alvo: LinearLayout, titulo: String, atual: String, padrao: String, salvar: (String) -> Unit, ouvir: () -> Unit) {
+            subtitulo(alvo, titulo, top = 16)
             val ed = EditText(this).apply {
                 setText(atual.ifBlank { padrao })
                 setTextColor(Ui.TEXT)
@@ -822,40 +824,34 @@ class MainActivity : AppCompatActivity() {
                     override fun afterTextChanged(e: android.text.Editable?) { val t = e?.toString()?.trim() ?: ""; salvar(if (t == padrao) "" else t) }
                 })
             }
-            card.addView(ed, matchWrap(top = 6))
+            alvo.addView(ed, matchWrap(top = 8))
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            row.addView(MaterialButton(this).apply { isAllCaps = false; letterSpacing = 0f; text = "Ouvir"; setIconResource(R.drawable.ic_volume_up); iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START; setOnClickListener { ed.clearFocus(); ouvir() } },
+            row.addView(outlinedButton("Ouvir").apply { setIconResource(R.drawable.ic_volume_up); iconTint = ColorStateList.valueOf(Ui.ACCENT)
+                iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START; setOnClickListener { ed.clearFocus(); ouvir() } },
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { rightMargin = dp(6) })
-            row.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-                isAllCaps = false; letterSpacing = 0f; text = "Voltar ao original"; setOnClickListener { ed.setText(padrao) } },
+            row.addView(MaterialButton(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
+                text = "Restaurar"; setTextColor(Ui.MUTED); setIconResource(R.drawable.ic_undo); iconTint = ColorStateList.valueOf(Ui.MUTED)
+                iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START; setOnClickListener { ed.setText(padrao) } },
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { leftMargin = dp(6) })
-            card.addView(row, matchWrap(top = 6))
+            alvo.addView(row, matchWrap(top = 8))
         }
-        card.addView(text(
-            "Edite como a voz fala: tire ou ponha vírgulas para mudar as pausas, use ! para mais animação. " +
-                "{nome} vira o primeiro nome do passageiro e {rua} a rua do destino.",
-            12f, Ui.MUTED
-        ).apply { setPadding(0, dp(12), 0, 0) })
-        editor("Quando o passageiro embarca", prefs.voiceStart, Voz.PADRAO_INICIO, { prefs.voiceStart = it }) {
+        editor(card, "Quando o passageiro embarca", prefs.voiceStart, Voz.PADRAO_INICIO, { prefs.voiceStart = it }) {
             Voz.inicio(this, "Ana", "Avenida Paulista, 1000, Bela Vista")
         }
-        editor("Quando chega ao destino", prefs.voiceEnd, Voz.PADRAO_CHEGADA, { prefs.voiceEnd = it }) {
+        editor(card, "Quando chega ao destino", prefs.voiceEnd, Voz.PADRAO_CHEGADA, { prefs.voiceEnd = it }) {
             Voz.chegada(this, "Ana")
         }
-        // Despedida: a quantos metros do destino
-        val despLabel = text("", 15f, Ui.TEXT).apply { setPadding(0, dp(12), 0, 0) }
-        fun despText(v: Int) { despLabel.text = "Despedida a $v m do destino" }
-        despText(prefs.farewellDist)
-        card.addView(despLabel)
-        card.addView(Slider(this).apply {
-            valueFrom = 50f; valueTo = 500f; stepSize = 10f
-            value = prefs.farewellDist.toFloat().coerceIn(50f, 500f)
-            addOnChangeListener { _, v, _ -> prefs.farewellDist = v.toInt(); despText(v.toInt()) }
-        }, matchWrap(top = 2))
-        card.addView(text("Toca quando o carro chega a essa distância do endereço de destino, andando ou parado. Se não der, toca quando você finaliza a viagem.", 12f, Ui.MUTED))
 
+        // Voz e volume
+        card = cartao(V, "Voz e volume")
+        card.addView(MaterialButton(this).apply {
+            text = "Ouvir exemplo"
+            setIconResource(R.drawable.ic_volume_up); iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
+            setOnClickListener { Voz.inicio(this@MainActivity, "Ana", "Avenida Paulista, 1000, Bela Vista") }
+        }, matchWrap())
+        card.addView(outlinedButton("Escolher outra voz").apply { setOnClickListener { escolherVoz() } }, matchWrap(top = 8))
         // Altura da própria fala (vale no Android Auto, onde o volume do celular não muda nada)
-        val volLabel = text("", 15f, Ui.TEXT).apply { setPadding(0, dp(14), 0, 0) }
+        val volLabel = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(18), 0, 0) }
         fun volText(v: Int) { volLabel.text = "Altura da voz: $v%" }
         volText(prefs.voiceGain)
         card.addView(volLabel)
@@ -864,29 +860,31 @@ class MainActivity : AppCompatActivity() {
             value = prefs.voiceGain.toFloat().coerceIn(50f, 300f)
             addOnChangeListener { _, v, _ -> prefs.voiceGain = v.toInt(); volText(v.toInt()) }
         }, matchWrap(top = 2))
-        card.addView(text("100% é a voz normal. Acima disso o Radar reforça o som da fala, mesmo com o volume do celular no máximo e no Android Auto. A música abaixa enquanto a voz fala.", 12f, Ui.MUTED))
-        card.addView(text("Canal do áudio", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) })
+        explica(card, "100% é a voz normal. Acima disso, o Radar reforça a fala no carro.",
+            "Vale mesmo com o volume do celular no máximo e no Android Auto. A música abaixa enquanto a voz fala.")
+
+        // Ajuste fino: despedida, canal e voz de estúdio
+        card = avancado(V, "Hora da despedida, canal do áudio e voz de estúdio")
+        val despLabel = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(4), 0, 0) }
+        fun despText(v: Int) { despLabel.text = "Despedida a $v m do destino" }
+        despText(prefs.farewellDist)
+        card.addView(despLabel)
+        card.addView(Slider(this).apply {
+            valueFrom = 50f; valueTo = 500f; stepSize = 10f
+            value = prefs.farewellDist.toFloat().coerceIn(50f, 500f)
+            addOnChangeListener { _, v, _ -> prefs.farewellDist = v.toInt(); despText(v.toInt()) }
+        }, matchWrap(top = 2))
+        explica(card, "Se o carro não chegar perto, toca quando você finaliza a viagem.")
+        subtitulo(card, "Canal do áudio")
         val canal = MaterialButtonToggleGroup(this).apply { isSingleSelection = true; isSelectionRequired = true }
         val canais = listOf("navegacao" to "Navegação", "assistente" to "Assistente", "midia" to "Mídia")
-        val bCanal = canais.map { (k, nome) -> k to outlinedButton(nome).apply { id = View.generateViewId(); letterSpacing = 0f; setPadding(dp(4), paddingTop, dp(4), paddingBottom) } }
+        val bCanal = canais.map { (k, nome) -> k to outlinedButton(nome).apply { id = View.generateViewId(); setPadding(dp(4), paddingTop, dp(4), paddingBottom) } }
         bCanal.forEach { (_, b) -> canal.addView(b, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)) }
         canal.check((bCanal.firstOrNull { it.first == prefs.voiceChannel } ?: bCanal[0]).second.id)
         canal.addOnButtonCheckedListener { _, id, on -> if (on) bCanal.firstOrNull { it.second.id == id }?.let { prefs.voiceChannel = it.first } }
-        card.addView(canal, matchWrap(top = 6))
-        card.addView(text("Navegação é o canal do Waze. Assistente é o canal em que o Android Auto lê as mensagens do WhatsApp. Mídia é o da música. Teste no carro com o botão abaixo.", 12f, Ui.MUTED))
-        card.addView(MaterialButton(this).apply {
-            isAllCaps = false
-            letterSpacing = 0f
-            text = "Ouvir exemplo"
-            setIconResource(R.drawable.ic_volume_up); iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
-            setOnClickListener { Voz.inicio(this@MainActivity, "Ana", "Avenida Paulista, 1000, Bela Vista") }
-        }, matchWrap(top = 8))
-        card.addView(MaterialButton(this).apply {
-            isAllCaps = false
-            letterSpacing = 0f
-            text = "Escolher outra voz"
-            setOnClickListener { escolherVoz() }
-        }, matchWrap(top = 8))
+        card.addView(canal, matchWrap(top = 8))
+        explica(card, "Por onde a voz sai no carro. Teste com Ouvir exemplo.",
+            "Navegação é o canal do Waze. Assistente é o canal em que o Android Auto lê as mensagens do WhatsApp. Mídia é o da música.")
 
         // Voz de estúdio (ElevenLabs): fala natural, com a chave do próprio motorista
         card.addView(SwitchMaterial(this).apply {
@@ -895,12 +893,10 @@ class MainActivity : AppCompatActivity() {
             isChecked = prefs.studioVoice
             setOnCheckedChangeListener { _, checked -> prefs.studioVoice = checked }
         }, matchWrap(top = 18))
-        card.addView(text(
-            "Fala como gente, sem as pausas da voz do celular. Usa a sua conta da ElevenLabs: cada corrida gasta cerca de 270 créditos " +
-                "(as duas falas, geradas logo no aceite). O primeiro nome do passageiro e a rua do destino vão para a ElevenLabs para gerar a fala. " +
-                "Sem internet ou sem créditos, o Radar usa a voz do celular.",
-            12f, Ui.MUTED
-        ))
+        explica(card, "Fala mais natural, com a sua conta da ElevenLabs.",
+            "Cada corrida gasta cerca de 270 créditos (as duas falas, geradas logo no aceite). " +
+                "O primeiro nome do passageiro e a rua do destino vão para a ElevenLabs para gerar a fala. " +
+                "Sem internet ou sem créditos, o Radar usa a voz do celular.")
         val keyIn = EditText(this).apply {
             hint = if (prefs.elevenKey.isBlank()) "Cole aqui a sua chave da ElevenLabs" else "Chave salva. Cole outra para trocar"
             setHintTextColor(Ui.MUTED)
@@ -915,8 +911,8 @@ class MainActivity : AppCompatActivity() {
             setOnEditorActionListener { v, _, _ -> v.clearFocus(); false }
         }
         card.addView(keyIn, matchWrap(top = 8))
-        val vozBtn = MaterialButton(this).apply { isAllCaps = false; letterSpacing = 0f
-            setIconResource(R.drawable.ic_chevron_right); iconGravity = MaterialButton.ICON_GRAVITY_TEXT_END }
+        val vozBtn = outlinedButton("").apply {
+            setIconResource(R.drawable.ic_chevron_right); iconTint = ColorStateList.valueOf(Ui.ACCENT); iconGravity = MaterialButton.ICON_GRAVITY_TEXT_END }
         fun nomeVoz() = VozEstudio.VOZES.firstOrNull { it.first == prefs.studioVoiceId } ?: VozEstudio.VOZES[0]
         vozBtn.text = "Voz de estúdio: ${nomeVoz().second}"
         vozBtn.setOnClickListener {
@@ -1079,8 +1075,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun buildSpeed(col: LinearLayout) {
-        val card = section(col, "Radares de velocidade")
+    private fun buildSpeed(@Suppress("UNUSED_PARAMETER") col: LinearLayout) {
+        val R_ = "Radares de velocidade"
+        var card = cartao(R_)
         card.addView(SwitchMaterial(this).apply {
             text = "Avisar radares e velocidade"
             setTextColor(Ui.TEXT)
@@ -1091,19 +1088,25 @@ class MainActivity : AppCompatActivity() {
                 else if (SpeedCams.isStale(this@MainActivity)) updateCams()
             }
         }, matchWrap())
-        card.addView(text(
-            "Com a Uber ou a 99 aberta, o GPS fica ligado. Ao chegar perto de um radar, aparece no topo da tela " +
-                "a placa com o limite e a sua velocidade: verde (ok), amarelo (acima do limite, mas dentro da tolerância) " +
-                "ou vermelho (multa), com bipe. Depois do radar, se passou da tolerância, chega uma notificação de possível multa.",
-            12f, Ui.MUTED
-        ))
+        explica(card, "Com a Uber ou a 99 aberta, mostra no topo a placa do radar e a sua velocidade.",
+            "Verde: dentro do limite. Amarelo: acima do limite, mas dentro da tolerância. Vermelho: multa, com bipe. " +
+                "Depois do radar, se você passou da tolerância, chega uma notificação de possível multa.")
+        card.addView(outlinedButton("Testar aviso de radar").apply {
+            setOnClickListener {
+                if (RadarService.instance == null) toast("Ative a leitura de ofertas primeiro")
+                else SpeedWatch.demo(this@MainActivity)
+            }
+        }, matchWrap(top = 8))
+
+        // Bipe
+        card = cartao(R_, "Bipe")
         card.addView(SwitchMaterial(this).apply {
             text = "Bipe sonoro"
             setTextColor(Ui.TEXT)
             isChecked = prefs.speedSound
             setOnCheckedChangeListener { _, checked -> prefs.speedSound = checked }
-        }, matchWrap(top = 6))
-        val bipeLabel = text("", 15f, Ui.TEXT).apply { setPadding(0, dp(6), 0, 0) }
+        }, matchWrap())
+        val bipeLabel = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(10), 0, 0) }
         fun bipeText(v: Int) { bipeLabel.text = "Altura dos bipes: $v%" }
         bipeText(prefs.beepGain)
         card.addView(bipeLabel)
@@ -1116,64 +1119,52 @@ class MainActivity : AppCompatActivity() {
                 override fun onStopTrackingTouch(sl: Slider) { Beeper.play(this@MainActivity, Beeper.Kind.RADAR_A_FRENTE) }
             })
         }, matchWrap(top = 2))
-        card.addView(text("Vale para radar, valeta e pontos bons. Sai no canal do Waze e abaixa a música por um instante. Solte o controle para ouvir.", 12f, Ui.MUTED))
+        explica(card, "Vale para radar, valeta e pontos bons. Solte o controle para ouvir.",
+            "O bipe sai no canal do Waze e abaixa a música por um instante.")
 
-        card.addView(text("Distância do aviso (radar e valeta)", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) })
-        card.addView(text(
-            "O aviso aparece mais cedo quanto mais rápido você estiver.",
-            12f, Ui.MUTED
-        ))
-        card.addView(distanceSlider("Até 50 km/h", prefs.alertDistSlow) { prefs.alertDistSlow = it }, matchWrap(top = 6))
-        card.addView(distanceSlider("De 50 a 80 km/h", prefs.alertDistMid) { prefs.alertDistMid = it }, matchWrap(top = 2))
-        card.addView(distanceSlider("Acima de 80 km/h", prefs.alertDistFast) { prefs.alertDistFast = it }, matchWrap(top = 2))
-
-        speedInfo = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(10), 0, 0) }
+        // Lista de radares e multas
+        card = cartao(R_, "Lista de radares")
+        speedInfo = text("", 14f, Ui.TEXT)
         card.addView(speedInfo)
         card.addView(outlinedButton("Atualizar lista de radares").apply {
             setOnClickListener { updateCams() }
-        }, matchWrap(top = 6))
-        card.addView(outlinedButton("Testar aviso de radar").apply {
-            setOnClickListener {
-                if (RadarService.instance == null) toast("Ative a leitura de ofertas primeiro")
-                else SpeedWatch.demo(this@MainActivity)
-            }
-        }, matchWrap(top = 4))
+        }, matchWrap(top = 10))
+        explica(card, "Radares oficiais da CET na cidade de SP e do OpenStreetMap fora dela.",
+            "A lista da CET é atualizada todo mês. Fora da cidade, os radares vêm do OpenStreetMap (mapa colaborativo), onde pode faltar algum. " +
+                "A velocidade vem do GPS.")
 
-        card.addView(text("Radar errado?", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) })
-        card.addView(text(
-            "Se aparecer um radar que não existe, ou de outra pista, segure o aviso por 1 segundo. " +
-                "Ele some e não aparece mais, e fica anotado no arquivo de dados para corrigirmos a lista.",
-            12f, Ui.MUTED
-        ))
-        hiddenText = text("", 13f, Ui.TEXT).apply { setPadding(0, dp(4), 0, 0) }
+        card = cartao(R_, "Possíveis multas recentes")
+        finesText = text("", 14f, Ui.TEXT)
+        card.addView(finesText)
+        explica(card, "Quando você passa de um radar acima da tolerância.",
+            "É uma estimativa pelo GPS. Para saber das multas oficiais, ative o SNE no app Carteira Digital de Trânsito.")
+
+        // Ajuste fino: distâncias e correções da lista
+        card = avancado(R_, "Distância do aviso e correções da lista")
+        subtitulo(card, "Distância do aviso (radar e valeta)", top = 4)
+        explica(card, "O aviso aparece mais cedo quanto mais rápido você estiver.")
+        card.addView(distanceSlider("Até 50 km/h", prefs.alertDistSlow) { prefs.alertDistSlow = it }, matchWrap(top = 8))
+        card.addView(distanceSlider("De 50 a 80 km/h", prefs.alertDistMid) { prefs.alertDistMid = it }, matchWrap(top = 2))
+        card.addView(distanceSlider("Acima de 80 km/h", prefs.alertDistFast) { prefs.alertDistFast = it }, matchWrap(top = 2))
+
+        subtitulo(card, "Radar errado?")
+        explica(card, "Segure o aviso por 1 segundo e ele não aparece mais.",
+            "Use quando aparecer um radar que não existe ou de outra pista. Ele fica anotado no arquivo de dados para corrigirmos a lista.")
+        hiddenText = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(4), 0, 0) }
         card.addView(hiddenText)
-        card.addView(outlinedButton("Mostrar de novo os radares removidos").apply {
+        card.addView(outlinedButton("Mostrar de novo os removidos").apply {
             setOnClickListener {
                 SpeedCams.unhideAll(this@MainActivity)
                 toast("Radares removidos voltaram")
                 updateSpeedInfo()
             }
-        }, matchWrap(top = 4))
+        }, matchWrap(top = 8))
 
-        card.addView(text("Faltou um radar no mapa?", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) })
-        card.addView(text(
-            "Aperte o volume + duas vezes rápido logo depois de passar por ele (com a Uber/99 aberta). " +
-                "Depois, aqui embaixo, escolha o limite de velocidade dele. Da próxima vez, o Radar avisa como os outros.",
-            12f, Ui.MUTED
-        ))
+        subtitulo(card, "Faltou um radar?")
+        explica(card, "Aperte o volume + duas vezes logo depois de passar por ele.",
+            "Funciona com a Uber ou a 99 aberta. Depois, aqui embaixo, escolha o limite de velocidade dele. Da próxima vez, o Radar avisa como os outros.")
         myCamsList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         card.addView(myCamsList, matchWrap(top = 6))
-
-        card.addView(text("Possíveis multas recentes", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) })
-        finesText = text("", 13f, Ui.TEXT).apply { setPadding(0, dp(4), 0, 0) }
-        card.addView(finesText)
-
-        card.addView(text(
-            "A velocidade vem do GPS. Os radares da cidade de SP vêm da lista oficial da CET (atualizada todo mês); " +
-                "os de fora da cidade, do OpenStreetMap (mapa colaborativo), onde pode faltar algum. Usa as permissões de localização da seção acima. " +
-                "Para saber das multas oficiais, ative o SNE no app Carteira Digital de Trânsito.",
-            12f, Ui.MUTED
-        ).apply { setPadding(0, dp(10), 0, 0) })
         updateSpeedInfo()
     }
 
@@ -1848,6 +1839,80 @@ class MainActivity : AppCompatActivity() {
         return block
     }
 
+    /** Mais um cartão na página, com título do lado de fora (um cartão por assunto). */
+    private fun cartao(pageKey: String, titulo: String? = null): LinearLayout {
+        val body = pages[pageKey]?.body ?: return LinearLayout(this)
+        if (titulo != null) body.addView(text(titulo.uppercase(), 13f, Ui.MUTED, bold = true).apply {
+            letterSpacing = 0.06f
+            setPadding(dp(4), dp(24), 0, 0)
+        })
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(16), dp(18), dp(18))
+            background = rounded(Ui.SURFACE, 18f)
+        }
+        body.addView(card, matchWrap(top = if (titulo != null) 10 else 16))
+        return card
+    }
+
+    /** Uma linha de explicação; o texto longo só aparece ao tocar em "Saiba mais". */
+    private fun explica(card: LinearLayout, linha: String, mais: String? = null) {
+        card.addView(text(linha, 12f, Ui.MUTED).apply { setPadding(0, dp(2), 0, 0) })
+        if (mais == null) return
+        val detalhe = text(mais, 12f, Ui.MUTED).apply { setPadding(0, dp(8), 0, 0); visibility = View.GONE }
+        val link = text("Saiba mais", 15f, Ui.ACCENT, bold = true).apply {
+            minHeight = dp(48)
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        link.setOnClickListener {
+            val abrir = detalhe.visibility != View.VISIBLE
+            detalhe.visibility = if (abrir) View.VISIBLE else View.GONE
+            link.text = if (abrir) "Mostrar menos" else "Saiba mais"
+        }
+        card.addView(detalhe)
+        card.addView(link, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    }
+
+    /** Bloco "Avançado" fechado: o que se ajusta uma vez e esquece. Devolve onde pôr os controles. */
+    private fun avancado(pageKey: String, resumo: String): LinearLayout {
+        val card = cartao(pageKey)
+        card.setPadding(0, 0, 0, 0)
+        val head = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(14), dp(14), dp(14))
+            minimumHeight = dp(72)
+            tag = "avancado"
+        }
+        ripple(head)
+        val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        t.addView(text("Avançado", 17f, Ui.TEXT, bold = true))
+        t.addView(text(resumo, 13f, Ui.MUTED))
+        head.addView(t, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        val seta = icon(R.drawable.ic_chevron_right, 24, Ui.MUTED).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(24), dp(24)).apply { leftMargin = dp(8) }
+            rotation = 90f
+        }
+        head.addView(seta)
+        val corpo = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), 0, dp(18), dp(18))
+            visibility = View.GONE
+        }
+        head.setOnClickListener {
+            val abrir = corpo.visibility != View.VISIBLE
+            corpo.visibility = if (abrir) View.VISIBLE else View.GONE
+            seta.rotation = if (abrir) 270f else 90f
+        }
+        card.addView(head, matchWrap())
+        card.addView(corpo, matchWrap())
+        return corpo
+    }
+
+    /** Título de um assunto dentro de um cartão. */
+    private fun subtitulo(card: LinearLayout, s: String, top: Int = 18) =
+        card.addView(text(s, 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(top), 0, 0) })
+
     /** Botões mais altos e fáceis de tocar. */
     private fun makeTall(b: MaterialButton) {
         b.minHeight = dp(56)
@@ -1856,6 +1921,8 @@ class MainActivity : AppCompatActivity() {
         b.insetBottom = 0
         b.cornerRadius = dp(14)
         b.textSize = 17f
+        b.isAllCaps = false
+        b.letterSpacing = 0f   // sem letras espaçadas (padrão do Material)
     }
 
     /** Aplica o estilo alto a todos os botões da tela (menos os pequenos de dias/limites). */
