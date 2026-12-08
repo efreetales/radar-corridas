@@ -253,6 +253,11 @@ class Prefs(context: Context) {
         get() = sp.getString("tema", "auto") ?: "auto"
         set(v) = sp.edit().putString("tema", v).apply()
 
+    /** A configuração guiada do primeiro uso já abriu uma vez (não abre sozinha de novo). */
+    var configuracaoVista: Boolean
+        get() = sp.getBoolean("config_vista", false)
+        set(v) = sp.edit().putBoolean("config_vista", v).apply()
+
     var bubbleLocked: Boolean
         get() = sp.getBoolean("bolha_travada", false)
         set(v) = sp.edit().putBoolean("bolha_travada", v).apply()

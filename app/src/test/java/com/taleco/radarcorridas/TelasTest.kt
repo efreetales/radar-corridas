@@ -17,9 +17,11 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
 class TelasTest {
-    private fun shot(v: View, nome: String) {
-        val w = if (v.width > 0) v.width else 1080
-        v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+    /** altura > 0: tela inteira do celular (telas que empurram os botões para baixo). */
+    private fun shot(v: View, nome: String, altura: Int = 0) {
+        val w = if (altura > 0) 1233 else if (v.width > 0) v.width else 1080   // 1233 = 411dp em xxhdpi
+        v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            if (altura > 0) View.MeasureSpec.makeMeasureSpec(altura, View.MeasureSpec.EXACTLY) else View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
         val h = v.measuredHeight
         v.layout(0, 0, w, h)
         val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -59,6 +61,24 @@ class TelasTest {
             o.hideSpeed()
         }
     }
+    /** Configuração guiada do primeiro uso: boas-vindas, cada passo, a ajuda aberta e o final. */
+    private fun configuracao(tema: String) {
+        Prefs(RuntimeEnvironment.getApplication()).tema = tema
+        val c = Robolectric.buildActivity(SetupActivity::class.java).setup()
+        val a = c.get()
+        val scroll = a.window.decorView.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as android.widget.ScrollView
+        val h = 2673   // 891dp em xxhdpi
+        shot(scroll.getChildAt(0), "config_0_boasvindas_$tema", h)
+        val n = Passo.aplicaveis().size
+        for (i in 0 until n) { a.irPara(i); shot(scroll.getChildAt(0), "config_${i + 1}_${Passo.aplicaveis()[i].name.lowercase()}_$tema", h) }
+        a.irPara(0)
+        val ajuda = SetupActivity::class.java.getDeclaredField("ajudaAberta"); ajuda.isAccessible = true; ajuda.set(a, true)
+        a.irPara(0); shot(scroll.getChildAt(0), "config_1b_ajuda_$tema", h)
+        a.irPara(n); shot(scroll.getChildAt(0), "config_9_fim_$tema", h)
+        try { c.pause().stop().destroy() } catch (_: Throwable) { }
+    }
+    @Test fun configEscuro() = configuracao("escuro")
+    @Test fun configClaro() = configuracao("claro")
     @Test fun escuro() = telas("escuro")
     @Test fun claro() = telas("claro")
 }
