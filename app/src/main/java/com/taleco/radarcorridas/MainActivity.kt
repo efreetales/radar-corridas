@@ -710,8 +710,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun buildData(col: LinearLayout) {
-        val card = section(col, "Dados")
-
+        val D = "Dados"
+        var card = cartao(D)
         val save = SwitchMaterial(this).apply {
             text = "Salvar as ofertas vistas"
             setTextColor(Ui.TEXT)
@@ -719,42 +719,39 @@ class MainActivity : AppCompatActivity() {
             setOnCheckedChangeListener { _, checked -> prefs.logOffers = checked }
         }
         card.addView(save, matchWrap())
-        card.addView(text(
-            "Guarda valor, distância, tempo, endereços e o veredito de cada oferta, inclusive as que você recusa. " +
-                "Serve para descobrir onde e quando aparecem as melhores corridas.",
-            12f, Ui.MUTED
-        ))
-        countText = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(8), 0, 0) }
+        explica(card, "Mostra onde e quando aparecem as melhores corridas.",
+            "Guarda valor, distância, tempo, endereços e o veredito de cada oferta, inclusive as que você recusa.")
+        countText = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(4), 0, 0) }
         card.addView(countText)
-        card.addView(outlinedButton("Exportar dados (ofertas, corridas, rotas, radares e valetas)").apply {
+
+        card = cartao(D, "Backup e conferência")
+        card.addView(outlinedButton("Exportar todos os dados").apply {
             setOnClickListener {
                 val ctx = this@MainActivity
                 val files = listOf(OfferLog.offersFile(ctx), TripLog.tripsFile(ctx), TripLog.routesFile(ctx), PassLog.file(ctx), Hazards.file(ctx), Spots.file(ctx), SpeedCams.reportFile(ctx), java.io.File(ctx.filesDir, "sessoes_uber.csv"), java.io.File(ctx.filesDir, "eventos_uber.csv"), java.io.File(ctx.filesDir, "ganhos_uber.csv"), java.io.File(ctx.filesDir, "ganhos_dia_uber.csv"))
                 if (!OfferLog.shareAll(ctx, files, "Dados — Radar Corridas")) toast("Nenhum dado salvo ainda")
             }
-        }, matchWrap(top = 6))
+        }, matchWrap())
+        explica(card, "Ofertas, corridas, rotas, radares, valetas e pontos, para guardar ou abrir no computador.")
         card.addView(outlinedButton("Conferir corridas com a Uber").apply {
             setOnClickListener { startActivity(Intent(this@MainActivity, PainelActivity::class.java).putExtra(PainelActivity.EXTRA_PAGE, "conferir")) }
         }, matchWrap(top = 6))
         card.addView(outlinedButton("Importar correção de corridas").apply {
             setOnClickListener { importLauncher.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*")) }
         }, matchWrap(top = 6))
-        card.addView(text(
-            "Para arquivos de correção preparados a partir das suas ofertas, do GPS e do resumo da Uber. Uma cópia dos dados anteriores fica guardada.",
-            12f, Ui.MUTED
-        ))
+        explica(card, "Para arquivos de correção feitos a partir das suas ofertas, do GPS e do resumo da Uber.",
+            "Uma cópia dos dados anteriores fica guardada.")
 
+        card = avancado(D, "Diagnóstico da leitura")
         val diag = SwitchMaterial(this).apply {
             text = "Modo diagnóstico"
             setTextColor(Ui.TEXT)
             isChecked = prefs.diagnostic
             setOnCheckedChangeListener { _, checked -> prefs.diagnostic = checked }
         }
-        card.addView(diag, matchWrap(top = 16))
-        card.addView(text(
-            "Registra os textos que o radar lê na tela da Uber/99. Se o cartão não aparecer, ligue, receba algumas ofertas e envie o arquivo para ajustar a leitura.",
-            12f, Ui.MUTED
-        ))
+        card.addView(diag, matchWrap())
+        explica(card, "Use se o card não aparecer: ligue, receba algumas ofertas e envie o arquivo.",
+            "Registra os textos que o Radar lê na tela da Uber/99, para ajustar a leitura.")
         card.addView(outlinedButton("Enviar diagnóstico").apply {
             setOnClickListener {
                 if (!OfferLog.share(this@MainActivity, OfferLog.diagFile(this@MainActivity), "text/plain", "Diagnóstico — Radar Corridas")) {
@@ -762,7 +759,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }, matchWrap(top = 6))
-        card.addView(outlinedButton("Limpar diagnóstico").apply {
+        card.addView(textButton("Limpar diagnóstico").apply {
             setOnClickListener {
                 OfferLog.diagFile(this@MainActivity).delete()
                 toast("Diagnóstico apagado")
@@ -1230,27 +1227,26 @@ class MainActivity : AppCompatActivity() {
     private lateinit var eventsInfo: TextView
 
     private fun buildEvents(col: LinearLayout) {
-        val card = section(col, "Eventos de hoje")
-        card.addView(text(
-            "Todo dia à tarde eu pesquiso os eventos de São Paulo (teatros, shows, jogos, SESCs, formaturas) e calculo o horário " +
-                "provável de saída do público. Com a Uber/99 aberta, quando você estiver perto de um evento perto da hora da saída, " +
-                "aparece um aviso rosa. A oferta também ganha {star} se o destino for perto de uma saída.",
-            12f, Ui.MUTED
-        ))
+        val E = "Eventos de hoje"
+        var card = cartao(E)
         card.addView(SwitchMaterial(this).apply {
             text = "Avisar saídas de eventos"
             setTextColor(Ui.TEXT)
             isChecked = prefs.eventAlerts
             setOnCheckedChangeListener { _, c -> prefs.eventAlerts = c }
-        }, matchWrap(top = 8))
+        }, matchWrap())
+        explica(card, "Avisa quando você está perto de um show, jogo ou teatro na hora em que o público sai.",
+            "Todo dia à tarde o Radar pesquisa os eventos de São Paulo (teatros, shows, jogos, SESCs, formaturas) e calcula o horário " +
+                "provável de saída do público. Com a Uber/99 aberta, perto de um evento na hora da saída, aparece um aviso rosa.")
         card.addView(SwitchMaterial(this).apply {
             text = "Mostrar eventos no card da oferta"
             setTextColor(Ui.TEXT)
             isChecked = prefs.eventsInOffer
             setOnCheckedChangeListener { _, c -> prefs.eventsInOffer = c }
-        }, matchWrap(top = 4))
-        card.addView(text("Ponto bom favorito perto do destino sempre aparece no card e vem antes de evento.", 12f, Ui.MUTED))
-        val radLbl = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(10), 0, 0) }
+        }, matchWrap(top = 8))
+        explica(card, "A oferta ganha uma estrela se o destino for perto de uma saída.",
+            "Se houver um ponto bom seu perto do destino, ele aparece no card antes do evento.")
+        val radLbl = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) }
         fun setRad(v: Int) { radLbl.text = String.format(PT_BR, "Avisar a até %.1f km do evento", v / 1000f) }
         setRad(prefs.eventRadiusM)
         card.addView(radLbl)
@@ -1264,9 +1260,10 @@ class MainActivity : AppCompatActivity() {
         rad.addOnChangeListener { _, v, _ -> prefs.eventRadiusM = v.toInt(); setRad(v.toInt()) }
         card.addView(rad, matchWrap())
 
-        eventsInfo = text("", 13f, Ui.MUTED).apply { setPadding(0, dp(8), 0, 0) }
+        card = cartao(E, "Agenda de hoje")
+        eventsInfo = text("", 13f, Ui.MUTED)
         card.addView(eventsInfo)
-        card.addView(outlinedButton("Atualizar agora").apply {
+        card.addView(outlinedButton("Atualizar agenda").apply {
             setOnClickListener {
                 eventsInfo.text = "Baixando a agenda…"
                 Events.refresh(this@MainActivity, force = true) { n ->
@@ -1315,21 +1312,37 @@ class MainActivity : AppCompatActivity() {
     private lateinit var spotsList: LinearLayout
 
     private fun buildSpots(col: LinearLayout) {
-        val card = section(col, "Meus pontos bons")
-        card.addView(text(
-            "Marque os lugares que você sabe que rendem em certos dias e horários (teatro, bar, igreja, faculdade…). " +
-                "Com a Uber/99 aberta, quando você estiver perto de um deles no horário, aparece um aviso roxo com a distância e um toque de sino.",
-            12f, Ui.MUTED
-        ))
+        val P = "Meus pontos bons"
+        var card = cartao(P)
         card.addView(SwitchMaterial(this).apply {
             text = "Avisar quando estiver perto"
             setTextColor(Ui.TEXT)
             isChecked = prefs.spotAlerts
             setOnCheckedChangeListener { _, checked -> prefs.spotAlerts = checked }
+        }, matchWrap())
+        explica(card, "Lugares que rendem em certos dias e horários: teatro, bar, igreja, faculdade.",
+            "Com a Uber/99 aberta, quando você estiver perto de um deles no horário, aparece um aviso roxo com a distância e um toque de sino.")
+        card.addView(outlinedButton("Testar aviso de ponto").apply {
+            setOnClickListener {
+                if (RadarService.instance == null) toast("Ative a leitura de ofertas primeiro")
+                else SpotWatch.demo(this@MainActivity)
+            }
         }, matchWrap(top = 8))
-        val starLbl = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(12), 0, 0) }
+
+        card = cartao(P, "Seus pontos")
+        card.addView(primaryButton("Adicionar ponto onde estou agora").apply {
+            setOnClickListener { addSpotHere() }
+        }, matchWrap())
+        card.addView(outlinedButton("Adicionar por endereço").apply {
+            setOnClickListener { addSpotByAddress() }
+        }, matchWrap(top = 8))
+        spotsList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        card.addView(spotsList, matchWrap(top = 10))
+
+        card = cartao(P, "Estrela na oferta")
+        val starLbl = text("", 15f, Ui.TEXT, bold = true)
         fun setStar(v: Float) {
-            starLbl.text = Icones.texto(this@MainActivity, String.format(PT_BR, "{star} na oferta quando o destino ficar a até %.0f km de um ponto no horário dele", v), starLbl.textSize)
+            starLbl.text = Icones.texto(this@MainActivity, String.format(PT_BR, "Destino a até %.0f km de um ponto", v), starLbl.textSize)
         }
         setStar(prefs.spotStarKm)
         card.addView(starLbl)
@@ -1345,21 +1358,7 @@ class MainActivity : AppCompatActivity() {
             setStar(v)
         }
         card.addView(star, matchWrap())
-
-        card.addView(primaryButton("Adicionar ponto onde estou agora").apply {
-            setOnClickListener { addSpotHere() }
-        }, matchWrap(top = 8))
-        card.addView(outlinedButton("Adicionar por endereço").apply {
-            setOnClickListener { addSpotByAddress() }
-        }, matchWrap(top = 4))
-        card.addView(outlinedButton("Testar aviso de ponto").apply {
-            setOnClickListener {
-                if (RadarService.instance == null) toast("Ative a leitura de ofertas primeiro")
-                else SpotWatch.demo(this@MainActivity)
-            }
-        }, matchWrap(top = 4))
-        spotsList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        card.addView(spotsList, matchWrap(top = 10))
+        explica(card, "A oferta ganha a estrela quando o destino fica perto de um ponto seu, no horário dele.")
         refreshSpots()
     }
 
@@ -1611,63 +1610,37 @@ class MainActivity : AppCompatActivity() {
     private lateinit var hazardInfo: TextView
 
     private fun buildHazards(col: LinearLayout) {
-        val card = section(col, "Valetas e buracos")
-        card.addView(text(
-            "Marque as valetas que o Waze não mostra. Da próxima vez que passar por ali, o Radar avisa com a distância, " +
-                "no mesmo aviso dos radares (em laranja).",
-            12f, Ui.MUTED
-        ))
-        card.addView(text(
-            "Como marcar sem olhar para o celular:\n" +
-                "1. Aperte o volume − duas vezes rápido logo depois de passar pela valeta\n" +
-                "2. Ou segure o botão \"R\" por meio segundo\n" +
-                "Aparece \"Valeta marcada\" com um bipe. Errou? Toque no aviso para desfazer.",
-            13f, Ui.TEXT
-        ).apply { setPadding(0, dp(10), 0, 0) })
-        card.addView(text(
-            "A valeta vale para os dois sentidos da rua. Apareceu uma valeta que não existe? Segure o aviso por 1 segundo: " +
-                "ela some e não volta, nem pelo solavanco automático.",
-            13f, Ui.TEXT
-        ).apply { setPadding(0, dp(8), 0, 0) })
-        card.addView(text(
-            "O volume só vira atalho enquanto a Uber/99 está aberta (GPS ligado). Fora disso, funciona normal. " +
-                "Depois de instalar esta versão, desligue e ligue de novo o Radar em Acessibilidade para liberar o atalho do volume.",
-            12f, Ui.MUTED
-        ).apply { setPadding(0, dp(6), 0, 0) })
-
-        val delayLabel = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(12), 0, 0) }
-        card.addView(delayLabel)
-        fun setDelay(v: Float) {
-            delayLabel.text = if (v == 0f) "Marcar no ponto exato do aperto"
-            else String.format(PT_BR, "Marcar onde o carro estava %.1f s antes do aperto", v)
-        }
-        setDelay(prefs.valetaDelaySec)
-        val delay = Slider(this)
-        delay.valueFrom = 0f
-        delay.valueTo = 5f
-        delay.stepSize = 0.5f
-        delay.value = (Math.round(prefs.valetaDelaySec * 2f) / 2f).coerceIn(0f, 5f)
-        delay.setLabelFormatter { v -> String.format(PT_BR, "%.1f s", v) }
-        delay.thumbTintList = ColorStateList.valueOf(Color.WHITE)
-        delay.addOnChangeListener { _, v, _ ->
-            prefs.valetaDelaySec = v
-            setDelay(v)
-        }
-        card.addView(delay, matchWrap())
-        card.addView(text(
-            "Vale para o volume − e para o botão \"R\". Se costuma apertar bem depois de passar, aumente. " +
-                "Se aperta antes, ao ver a valeta chegando, use 0.",
-            12f, Ui.MUTED
-        ))
-
+        val H = "Valetas e buracos"
+        var card = cartao(H)
         card.addView(SwitchMaterial(this).apply {
             text = "Avisar valetas marcadas"
             setTextColor(Ui.TEXT)
             isChecked = prefs.valetaAlerts
             setOnCheckedChangeListener { _, checked -> prefs.valetaAlerts = checked }
-        }, matchWrap(top = 12))
+        }, matchWrap())
+        explica(card, "Avisa com a distância as valetas que você marcou.",
+            "Serve para as valetas que o Waze não mostra. Com a Uber/99 aberta, o aviso aparece no mesmo lugar dos radares, em laranja. " +
+                "A valeta vale para os dois sentidos da rua.")
+        hazardInfo = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(4), 0, 0) }
+        card.addView(hazardInfo)
+        card.addView(outlinedButton("Testar aviso de valeta").apply {
+            setOnClickListener {
+                if (RadarService.instance == null) toast("Ative a leitura de ofertas primeiro")
+                else HazardWatch.demo(this@MainActivity)
+            }
+        }, matchWrap(top = 8))
+
+        card = cartao(H, "Como marcar")
+        card.addView(text("{volume}  Aperte o volume − duas vezes rápido, logo depois de passar pela valeta.", 15f, Ui.TEXT))
+        card.addView(text("Ou segure a bolinha \"R\" por meio segundo.", 15f, Ui.TEXT).apply { setPadding(0, dp(10), 0, 0) })
+        explica(card, "Aparece \"Valeta marcada\" com um bipe. Errou? Toque no aviso para desfazer.",
+            "Apareceu uma valeta que não existe? Segure o aviso por 1 segundo: ela some e não volta, nem pelo solavanco automático.\n\n" +
+                "O volume só vira atalho enquanto a Uber/99 está aberta (GPS ligado). Fora disso, funciona normal. " +
+                "Depois de instalar uma versão nova, desligue e ligue de novo o Radar em Acessibilidade para liberar o atalho do volume.")
+
+        card = cartao(H, "Marcar sozinho")
         card.addView(SwitchMaterial(this).apply {
-            text = "Marcar sozinho quando o carro der um solavanco forte"
+            text = "Marcar quando o carro der um solavanco forte"
             setTextColor(Ui.TEXT)
             isChecked = prefs.valetaAuto
             setOnCheckedChangeListener { _, checked ->
@@ -1675,17 +1648,13 @@ class MainActivity : AppCompatActivity() {
                 if (checked && SpeedWatch.active) BumpDetector.start(this@MainActivity)
                 if (!checked) BumpDetector.stop()
             }
-        }, matchWrap(top = 4))
-        card.addView(text(
-            "Usa o sensor de movimento do celular. Precisa do celular firme no suporte. Também pode marcar lombadas e buracos: " +
-                "se marcar algo errado, toque no aviso para desfazer.",
-            12f, Ui.MUTED
-        ))
-
-        val sensLabel = text("", 14f, Ui.TEXT).apply { setPadding(0, dp(10), 0, 0) }
+        }, matchWrap())
+        explica(card, "Usa o sensor de movimento. Precisa do celular firme no suporte.",
+            "Também pode marcar lombadas e buracos: se marcar algo errado, toque no aviso para desfazer.")
+        val sensLabel = text("", 15f, Ui.TEXT, bold = true).apply { setPadding(0, dp(14), 0, 0) }
         card.addView(sensLabel)
         fun setSens(v: Float) {
-            sensLabel.text = "Sensibilidade do solavanco: " + when {
+            sensLabel.text = "Sensibilidade: " + when {
                 v < 0.34f -> "baixa (só os fortes)"
                 v < 0.67f -> "média"
                 else -> "alta (qualquer tranco)"
@@ -1704,20 +1673,33 @@ class MainActivity : AppCompatActivity() {
         }
         card.addView(sens, matchWrap())
 
-        hazardInfo = text("", 14f, Ui.TEXT, bold = true).apply { setPadding(0, dp(6), 0, 0) }
-        card.addView(hazardInfo)
-        card.addView(outlinedButton("Testar aviso de valeta").apply {
-            setOnClickListener {
-                if (RadarService.instance == null) toast("Ative a leitura de ofertas primeiro")
-                else HazardWatch.demo(this@MainActivity)
-            }
-        }, matchWrap(top = 6))
+        card = avancado(H, "Momento da marcação e apagar a última")
+        val delayLabel = text("", 15f, Ui.TEXT, bold = true)
+        card.addView(delayLabel)
+        fun setDelay(v: Float) {
+            delayLabel.text = if (v == 0f) "Marcar no ponto exato do aperto"
+            else String.format(PT_BR, "Marcar onde o carro estava %.1f s antes do aperto", v)
+        }
+        setDelay(prefs.valetaDelaySec)
+        val delay = Slider(this)
+        delay.valueFrom = 0f
+        delay.valueTo = 5f
+        delay.stepSize = 0.5f
+        delay.value = (Math.round(prefs.valetaDelaySec * 2f) / 2f).coerceIn(0f, 5f)
+        delay.setLabelFormatter { v -> String.format(PT_BR, "%.1f s", v) }
+        delay.thumbTintList = ColorStateList.valueOf(Color.WHITE)
+        delay.addOnChangeListener { _, v, _ ->
+            prefs.valetaDelaySec = v
+            setDelay(v)
+        }
+        card.addView(delay, matchWrap())
+        explica(card, "Se costuma apertar bem depois de passar, aumente. Se aperta antes, use 0.")
         card.addView(outlinedButton("Apagar a última valeta marcada").apply {
             setOnClickListener {
                 toast(if (Hazards.deleteLast(this@MainActivity)) "Última valeta apagada" else "Nenhuma valeta marcada")
                 updateHazardInfo()
             }
-        }, matchWrap(top = 4))
+        }, matchWrap(top = 12))
         updateHazardInfo()
     }
 

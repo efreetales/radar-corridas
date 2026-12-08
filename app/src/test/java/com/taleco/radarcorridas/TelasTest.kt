@@ -40,7 +40,7 @@ class TelasTest {
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
         val scroll = a.window.decorView.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as android.widget.ScrollView
         shot(scroll.getChildAt(0), "inicio_$tema")
-        for ((k, n) in listOf("Leitura e permissões" to "leitura", "Voz com o passageiro" to "voz", "Aparência" to "aparencia", "Cartão e ganhos" to "card", "Custos e gastos" to "custos", "Radares de velocidade" to "radares")) {
+        for ((k, n) in listOf("Leitura e permissões" to "leitura", "Voz com o passageiro" to "voz", "Aparência" to "aparencia", "Cartão e ganhos" to "card", "Custos e gastos" to "custos", "Radares de velocidade" to "radares", "Valetas e buracos" to "valetas", "Meus pontos bons" to "pontos", "Eventos de hoje" to "eventos", "Dados" to "dados")) {
             val m = MainActivity::class.java.getDeclaredMethod("showPage", String::class.java); m.isAccessible = true
             m.invoke(a, k)
             shot(scroll.getChildAt(0), "${n}_$tema")
