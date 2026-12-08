@@ -40,6 +40,10 @@
             android:name=".PainelActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false" />
+
         <service
             android:name=".RadarService"
             android:exported="true"

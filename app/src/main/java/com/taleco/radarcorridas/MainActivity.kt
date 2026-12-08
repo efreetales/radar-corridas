@@ -101,6 +101,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var homeStatusTitle: TextView
     private lateinit var homeStatusSub: TextView
     private lateinit var homePill: TextView
+    private lateinit var homeStatusCard: LinearLayout
+    private lateinit var homeStatusIcon: android.widget.ImageView
     private var atualizCard: LinearLayout? = null
     private var atualizSub: TextView? = null
 
@@ -201,6 +203,9 @@ class MainActivity : AppCompatActivity() {
         home = buildHome()
         showHome()
 
+        // Primeiro uso: abre a configuração guiada uma vez; depois, o status do início leva até ela
+        if (!prefs.configuracaoVista && Passo.faltando(this).isNotEmpty()) startActivity(Intent(this, SetupActivity::class.java))
+
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (currentPage != null) {
@@ -224,7 +229,7 @@ class MainActivity : AppCompatActivity() {
             14f, Ui.MUTED
         ).apply { setPadding(0, dp(4), 0, dp(16)) })
 
-        // Status compacto: toca para abrir Leitura e permissões
+        // Status: enquanto faltar um passo, vira o atalho para a configuração guiada
         val st = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -233,17 +238,22 @@ class MainActivity : AppCompatActivity() {
             minimumHeight = dp(76)
         }
         ripple(st)
-        st.addView(icon(R.drawable.ic_power, 30, Ui.ACCENT).apply {
+        homeStatusIcon = icon(R.drawable.ic_power, 30, Ui.ACCENT).apply {
             layoutParams = LinearLayout.LayoutParams(dp(30), dp(30)).apply { rightMargin = dp(14) }
-        })
+        }
+        st.addView(homeStatusIcon)
         val stt = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         homeStatusTitle = text("", 17f, Ui.TEXT, bold = true)
         homeStatusSub = text("", 13f, Ui.MUTED)
         stt.addView(homeStatusTitle); stt.addView(homeStatusSub)
         st.addView(stt, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        homePill = text("", 13f, Ui.ACCENT, bold = true).apply { setPadding(dp(12), dp(6), dp(12), dp(6)) }
+        homePill = text("", 13f, Ui.ACCENT, bold = true).apply { setPadding(dp(14), dp(8), dp(14), dp(8)) }
         st.addView(homePill)
-        st.setOnClickListener { showPage("Leitura e permissões") }
+        st.setOnClickListener {
+            if (Passo.faltando(this).isEmpty()) showPage("Leitura e permissões")
+            else startActivity(Intent(this, SetupActivity::class.java).putExtra(SetupActivity.EXTRA_DIRETO, true))
+        }
+        homeStatusCard = st
         col.addView(st, matchWrap())
 
         // Versão nova no GitHub: um toque baixa e abre a instalação
@@ -711,12 +721,27 @@ class MainActivity : AppCompatActivity() {
     private fun updateStatus() {
         val active = RadarService.instance != null
         if (::homeStatusTitle.isInitialized) {
-            homeStatusTitle.text = if (active) "Radar ligado" else "Radar desligado"
-            homeStatusSub.text = if (active) "Leitura de ofertas ativa" else "Toque para ligar a leitura de ofertas"
-            homePill.text = if (active) "Tudo certo" else "Ligar"
-            val c = if (active) Ui.ACCENT else Colors.RED
-            homePill.setTextColor(c)
-            homePill.background = GradientDrawable().apply { setColor(Color.argb(30, Color.red(c), Color.green(c), Color.blue(c))); cornerRadius = dp(99).toFloat() }
+            val faltam = Passo.faltando(this)
+            val pronto = faltam.isEmpty()
+            homeStatusTitle.text = when {
+                pronto -> "Radar ligado"
+                faltam.size == 1 -> "Falta 1 passo"
+                else -> "Faltam ${faltam.size} passos"
+            }
+            homeStatusSub.text = when {
+                pronto -> "Lendo as ofertas e avisando na rua"
+                Passo.LEITURA in faltam -> "Para o Radar ler as ofertas"
+                else -> "Para radares e registro das corridas"
+            }
+            homeStatusIcon.setImageResource(if (pronto) R.drawable.ic_check_circle else R.drawable.ic_power)
+            homeStatusCard.background = rounded(Ui.SURFACE, 20f).apply { if (!pronto) setStroke(dp(2), Ui.ACCENT) }
+            homePill.text = if (pronto) "Tudo certo" else "Continuar"
+            val c = Ui.ACCENT
+            homePill.setTextColor(if (pronto) c else if (Ui.escuro) Color.parseColor("#06231B") else Color.WHITE)
+            homePill.background = GradientDrawable().apply {
+                setColor(if (pronto) Color.argb(30, Color.red(c), Color.green(c), Color.blue(c)) else c)
+                cornerRadius = dp(99).toFloat()
+            }
         }
         statusDot.background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
