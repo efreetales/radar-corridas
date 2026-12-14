@@ -1,23 +1,23 @@
 {
- "gerado_em": "2026-12-11T06:40:17-03:00",
- "data": "2026-12-11",
+ "gerado_em": "2026-12-14T08:57:20-03:00",
+ "data": "2026-12-14",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
   {
-   "nome": "Fábio Jr.",
-   "local": "Juventus Live Hall",
-   "endereco": "Rua Juventus, 690, São Paulo",
-   "tipo": "festa",
-   "data": "2026-12-11",
-   "inicio": "22:00",
-   "fim_estimado": "04:00",
-   "incerteza_min": 120,
+   "nome": "Zeca Baleiro",
+   "local": "Canto da Ema",
+   "endereco": "Av. Brigadeiro Faria Lima, 364, Pinheiros, São Paulo",
+   "tipo": "show",
+   "data": "2026-12-14",
+   "inicio": "21:00",
+   "fim_estimado": "22:45",
+   "incerteza_min": 45,
    "publico_estimado": null,
-   "fonte": "https://www.ticket360.com.br/evento/34182/ingressos-para-fabio-jr",
-   "origem": "ticket360",
-   "regra": "festa",
-   "lat": -23.572155,
-   "lng": -46.589
+   "fonte": "https://livehoje.com.br/agenda-de-shows/sao-paulo",
+   "origem": "semana",
+   "regra": "show",
+   "lat": -23.561916,
+   "lng": -46.694848
   }
  ],
  "geocodificacao": {
