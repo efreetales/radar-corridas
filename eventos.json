@@ -1,27 +1,57 @@
 {
- "gerado_em": "2026-12-15T03:30:34-03:00",
- "data": "2026-12-14",
+ "gerado_em": "2026-12-15T11:37:55-03:00",
+ "data": "2026-12-15",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
   {
-   "nome": "Zeca Baleiro",
-   "local": "Canto da Ema",
-   "endereco": "Av. Brigadeiro Faria Lima, 364, Pinheiros, São Paulo",
+   "nome": "Audição Debi & Lóide 2 (Lil Chainz, Akashi Cruz)",
+   "local": "Instituto de Previdência (Shotgun)",
+   "endereco": "Centro, São Paulo",
+   "tipo": "festa",
+   "data": "2026-12-15",
+   "inicio": "18:00",
+   "fim_estimado": "00:00",
+   "incerteza_min": 120,
+   "publico_estimado": null,
+   "fonte": "https://shotgun.live/es/events/dl2",
+   "origem": "semana",
+   "regra": "festa",
+   "sem_local": true
+  },
+  {
+   "nome": "João Carlos Martins - Concerto de Natal",
+   "local": "Teatro Santander",
+   "endereco": "Av. Presidente Juscelino Kubitschek, 2041, Vila Olímpia, São Paulo",
+   "tipo": "teatro",
+   "data": "2026-12-15",
+   "inicio": "20:00",
+   "fim_estimado": "22:00",
+   "incerteza_min": 30,
+   "publico_estimado": 1000,
+   "fonte": "https://livehoje.com.br/agenda-de-shows/sao-paulo",
+   "origem": "semana",
+   "regra": "teatro",
+   "lat": -23.590899,
+   "lng": -46.689525
+  },
+  {
+   "nome": "Arlindinho",
+   "local": "Bar Brahma Paulista",
+   "endereco": "Bar Brahma Paulista, São Paulo",
    "tipo": "show",
-   "data": "2026-12-14",
-   "inicio": "21:00",
-   "fim_estimado": "22:45",
+   "data": "2026-12-15",
+   "inicio": "20:00",
+   "fim_estimado": "21:45",
    "incerteza_min": 45,
    "publico_estimado": null,
    "fonte": "https://livehoje.com.br/agenda-de-shows/sao-paulo",
    "origem": "semana",
    "regra": "show",
-   "lat": -23.561916,
-   "lng": -46.694848
+   "sem_local": true
   }
  ],
  "geocodificacao": {
   "com_local": 1,
-  "sem_local": 0
+  "sem_local": 2
  }
 }

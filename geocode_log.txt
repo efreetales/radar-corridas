@@ -1,2 +1,4 @@
-OK    Zeca Baleiro | Canto da Ema, 364, Avenida Brigadeiro Faria Lima, Vila Madalena, Pinhe
-com local: 1  sem local: 0
+FALHA Audição Debi & Lóide 2 (Lil Chainz, Akas | Centro, São Paulo
+OK    João Carlos Martins - Concerto de Natal | 2041, Avenida Presidente Juscelino Kubitschek, Vila Olímpia, Itaim Bib
+FALHA Arlindinho | Bar Brahma Paulista, São Paulo
+com local: 1  sem local: 2
