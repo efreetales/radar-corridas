@@ -1,6 +1,16 @@
-FALHA Ema Stoned + Eilis Frawley | Pinheiros, São Paulo
-FALHA Soutos e Sam Sabbá | Vila Madalena, São Paulo
-OK    Péricles | Fazenda Churrascada, 5594, Avenida Morumbi, Morumbi, São Paulo, Região
-OK    Desorden Público + OBMJ | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo, Região Sud
-FALHA Ana Gabriela | Bona Casa de Música, São Paulo
-com local: 2  sem local: 3
+FALHA Rakta | Pinheiros, São Paulo
+FALHA Furduncinho Máximo x Outra Vision: Baile | Bela Vista, São Paulo
+FALHA Aimée Drag Show Especial de Natal | República, São Paulo
+FALHA O Mundo É dos Loko (Experiiience) | Pinheiros, São Paulo
+FALHA The Mockers Especial Beatles | São Paulo
+OK    Demônios da Garoa | 677, Avenida São João, República, São Paulo, Região Sudeste, 01035-100
+OK    A Espetacular Charanga do França | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Adeus, deus - Balé da Cidade | Centro Cultural São Paulo, 1000, Rua Vergueiro, Paraíso, Liberdade, Sã
+OK    Chora e Rebola - A Última do Ano | Mundo Pensante, 830, Rua Treze de Maio, Bixiga, Bela Vista, São Paulo,
+FALHA Jota.pê | Bona Casa de Música, São Paulo
+OK    Slayer + Kreator + Korzus | 1705, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sude
+FALHA Big Up - Último Show | Vila Mariana, São Paulo
+OK    Primeiramente | 180, Rua Treze de Maio, Bixiga, Bela Vista, São Paulo, Região Sudeste,
+OK    Mestrinho | 364, Avenida Brigadeiro Faria Lima, Vila Madalena, Pinheiros, São Paul
+OK    Gabi Anias - Eric Clapton Tribute | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+com local: 9  sem local: 7
