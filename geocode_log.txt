@@ -4,7 +4,7 @@ OK    Dead Fish - Especial de Natal | 110, Rua Rodolfo Miranda, Vila Sá Barbosa
 OK    Natal do Hotelo | Jai Club, 2676, Rua Vergueiro, Vila Mariana, São Paulo, Região Sudeste
 OK    Marcos Valle e convidados | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo, Região Sud
 FALHA Prêmio Gabriel Thomaz (Relespública, Los | São Paulo
-OK    Luna Di canta Édith Piaf | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Luna Di canta Édith Piaf | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
 OK    Noite de Festa - Concerto de Natal | Teatro Municipal de São Paulo, Praça Ramos de Azevedo, República, São 
 OK    Adeus, deus - Balé da Cidade | Centro Cultural São Paulo, 1000, Rua Vergueiro, Paraíso, Liberdade, Sã
 OK    Roberto Carlos | Estádio Alfredo Schürig, 777, Rua São Jorge, Parque São Jorge, Tatuapé
@@ -12,8 +12,8 @@ FALHA Jota.pê | Bona Casa de Música, São Paulo
 FALHA Casuarina | Pirajá Vila Mariana, São Paulo
 OK    Ozzmosis | Shopping Vila Olímpia, 360, Rua Olimpíadas, Vila Olímpia, Itaim Bibi, 
 OK    Dub It! Laylah Arruda & Tael Bassie | 180, Rua Treze de Maio, Bixiga, Bela Vista, São Paulo, Região Sudeste,
-OK    Manifesto Tropical - Pedro Baby e Lucio  | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
-OK    Mar Aberto - Nostalgia 30+ | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Manifesto Tropical - Pedro Baby e Lucio  | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
+OK    Mar Aberto - Nostalgia 30+ | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
 FALHA Halō São Paulo | Parque da Mooca, São Paulo
 FALHA Gui Boratto | Hifi Community, São Paulo
 com local: 12  sem local: 6
