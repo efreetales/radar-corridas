@@ -1,19 +1,23 @@
-OK    Corpo Sonoro - Ensaio Aberto | 281, Avenida São João, República, São Paulo, Região Sudeste, 01035-000
-FALHA Live Machine | Bela Vista, São Paulo
-OK    Dead Fish - Especial de Natal | 110, Rua Rodolfo Miranda, Vila Sá Barbosa, Bom Retiro, São Paulo, Regi
-OK    Natal do Hotelo | Jai Club, 2676, Rua Vergueiro, Vila Mariana, São Paulo, Região Sudeste
-OK    Marcos Valle e convidados | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo, Região Sud
-FALHA Prêmio Gabriel Thomaz (Relespública, Los | São Paulo
-OK    Luna Di canta Édith Piaf | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
-OK    Noite de Festa - Concerto de Natal | Teatro Municipal de São Paulo, Praça Ramos de Azevedo, República, São 
 OK    Adeus, deus - Balé da Cidade | Centro Cultural São Paulo, 1000, Rua Vergueiro, Paraíso, Liberdade, Sã
-OK    Roberto Carlos | Estádio Alfredo Schürig, 777, Rua São Jorge, Parque São Jorge, Tatuapé
-FALHA Jota.pê | Bona Casa de Música, São Paulo
-FALHA Casuarina | Pirajá Vila Mariana, São Paulo
-OK    Ozzmosis | Shopping Vila Olímpia, 360, Rua Olimpíadas, Vila Olímpia, Itaim Bibi, 
-OK    Dub It! Laylah Arruda & Tael Bassie | 180, Rua Treze de Maio, Bixiga, Bela Vista, São Paulo, Região Sudeste,
-OK    Manifesto Tropical - Pedro Baby e Lucio  | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
-OK    Mar Aberto - Nostalgia 30+ | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
-FALHA Halō São Paulo | Parque da Mooca, São Paulo
-FALHA Gui Boratto | Hifi Community, São Paulo
-com local: 12  sem local: 6
+OK    Noite de Festa - Concerto de Natal | Teatro Municipal de São Paulo, Praça Ramos de Azevedo, República, São 
+FALHA Footwork: Dance Battle | Bela Vista, São Paulo
+OK    Paralamas do Sucesso + Frejat | Rua Juventus, Parque da Mooca, Mooca, São Paulo, Região Sudeste, 03149
+OK    Jota Quest - Segue o Baile | Condomínio São Paulo Headquarters, 22833, Avenida das Nações Unidas, V
+OK    LaB.C - Balé da Cidade | Centro Cultural São Paulo, 1000, Rua Vergueiro, Paraíso, Liberdade, Sã
+FALHA Brasil, Escrevo Porque Espero | Centro, São Paulo
+OK    Xand Avião e Mari Fernandez - Última do  | Centro de Tradições Nordestinas, 615, Rua Jacofer, VIla Prado, Limão, 
+FALHA Festa do Branco - Sampa Crew, Vitinho e  | Musta Gastro Beach, São Paulo
+OK    Paulinho Moska | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+FALHA Trance in Faria Lima | Pinheiros, São Paulo
+FALHA Summer Electro Indie | São Paulo
+OK    Lionel Richie | 1705, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sude
+OK    Paulo Ricardo - Reinventar | Bourbon Shopping São Paulo, 500, Rua Palestra Itália, Barra Funda, São
+OK    Chico Chico - Deixa Arder | 694, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sudes
+FALHA Jeito Moleque | Villa Bisutti, São Paulo
+OK    Síntese + DJ Nuts + DJ Mako | 180, Rua Treze de Maio, Bixiga, Bela Vista, São Paulo, Região Sudeste,
+OK    Luan Santana - Registro Histórico | Mercado Livre Arena Pacaembu, Praça Charles Miller, Pacaembu, Consolaç
+OK    KayBlack e Vulgo FK | Avenida Salim Antônio Curiati, Vila Géa, Campo Grande, São Paulo, Regi
+OK    The L Club: Pocah | Carioca Club, 2899, Rua Cardeal Arcoverde, Vila Madalena, Pinheiros, S
+OK    Mark Lambert - Tributo a Sting & The Pol | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Tonanni canta Michael Bublé | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+com local: 18  sem local: 6
