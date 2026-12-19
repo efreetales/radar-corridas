@@ -7,7 +7,7 @@ OK    LaB.C - Balé da Cidade | Centro Cultural São Paulo, 1000, Rua Vergueiro,
 FALHA Brasil, Escrevo Porque Espero | Centro, São Paulo
 OK    Xand Avião e Mari Fernandez - Última do  | Centro de Tradições Nordestinas, 615, Rua Jacofer, VIla Prado, Limão, 
 FALHA Festa do Branco - Sampa Crew, Vitinho e  | Musta Gastro Beach, São Paulo
-OK    Paulinho Moska | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
+OK    Paulinho Moska | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
 FALHA Trance in Faria Lima | Pinheiros, São Paulo
 FALHA Summer Electro Indie | São Paulo
 OK    Lionel Richie | 1705, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sude
@@ -18,6 +18,6 @@ OK    Síntese + DJ Nuts + DJ Mako | 180, Rua Treze de Maio, Bixiga, Bela Vista,
 OK    Luan Santana - Registro Histórico | Mercado Livre Arena Pacaembu, Praça Charles Miller, Pacaembu, Consolaç
 OK    KayBlack e Vulgo FK | Avenida Salim Antônio Curiati, Vila Géa, Campo Grande, São Paulo, Regi
 OK    The L Club: Pocah | Carioca Club, 2899, Rua Cardeal Arcoverde, Vila Madalena, Pinheiros, S
-OK    Mark Lambert - Tributo a Sting & The Pol | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
-OK    Tonanni canta Michael Bublé | Conjunto Nacional, 2073, Avenida Paulista, Cerqueira César, Consolação
-com local: 18  sem local: 6
+OK    Mark Lambert - Tributo a Sting & The Pol | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
+OK    Tonanni canta Michael Bublé | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
+com local: 17  sem local: 6

@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-19T11:56:45-03:00",
+ "gerado_em": "2026-12-19T18:59:52-03:00",
  "data": "2026-12-19",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
@@ -66,22 +66,6 @@
    "lat": -23.573907,
    "lng": -46.587662,
    "local_aproximado": true
-  },
-  {
-   "nome": "Paralamas e Frejat",
-   "local": "Juventus Live Hall",
-   "endereco": "Rua Juventus, 690, São Paulo",
-   "tipo": "festa",
-   "data": "2026-12-19",
-   "inicio": "19:00",
-   "fim_estimado": "01:00",
-   "incerteza_min": 120,
-   "publico_estimado": null,
-   "fonte": "https://www.ticket360.com.br/evento/34266/ingressos-para-paralamas-e-frejat",
-   "origem": "ticket360",
-   "regra": "festa",
-   "lat": -23.572155,
-   "lng": -46.589
   },
   {
    "nome": "Jota Quest - Segue o Baile",
@@ -385,7 +369,7 @@
   }
  ],
  "geocodificacao": {
-  "com_local": 18,
+  "com_local": 17,
   "sem_local": 6
  }
 }
