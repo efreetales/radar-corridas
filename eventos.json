@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-20T12:12:16-03:00",
+ "gerado_em": "2026-12-20T19:15:48-03:00",
  "data": "2026-12-20",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
@@ -16,8 +16,8 @@
    "fonte": "https://www.tokiomarinehall.com.br/",
    "origem": "semana",
    "regra": "show",
-   "lat": -23.64181,
-   "lng": -46.713718,
+   "lat": -23.638213,
+   "lng": -46.719999,
    "local_aproximado": true
   },
   {
@@ -37,22 +37,6 @@
    "lng": -46.635924
   },
   {
-   "nome": "Mundo Torajo Especial de Natal",
-   "local": "Juventus Live Hall",
-   "endereco": "Rua Juventus, 690, São Paulo",
-   "tipo": "festa",
-   "data": "2026-12-20",
-   "inicio": "19:30",
-   "fim_estimado": "01:30",
-   "incerteza_min": 120,
-   "publico_estimado": null,
-   "fonte": "https://www.ticket360.com.br/evento/34255/ingressos-para-mundo-torajo-especial-de-natal",
-   "origem": "ticket360",
-   "regra": "festa",
-   "lat": -23.572155,
-   "lng": -46.589
-  },
-  {
    "nome": "LaB.C - Balé da Cidade",
    "local": "Centro Cultural São Paulo",
    "endereco": "Rua Vergueiro, 1000, Paraíso, São Paulo",
@@ -67,38 +51,6 @@
    "regra": "teatro",
    "lat": -23.570642,
    "lng": -46.640198
-  },
-  {
-   "nome": "Carol Biazin Odeio Muito a Despedida",
-   "local": "Espaço Unimed",
-   "endereco": "Rua Tagipuru, 795, São Paulo",
-   "tipo": "show",
-   "data": "2026-12-20",
-   "inicio": "20:00",
-   "fim_estimado": "00:15",
-   "incerteza_min": 90,
-   "publico_estimado": null,
-   "fonte": "https://www.ticket360.com.br/evento/33934/ingressos-para-carol-biazin-odeio-muito-a-despedida",
-   "origem": "ticket360",
-   "regra": "abertura",
-   "lat": -23.527601,
-   "lng": -46.667879
-  },
-  {
-   "nome": "Victor & Leo Turnê Essência",
-   "local": "Suhai Music Hall",
-   "endereco": "Avenida das Nações Unidas, 22540, São Paulo",
-   "tipo": "show",
-   "data": "2026-12-20",
-   "inicio": "20:00",
-   "fim_estimado": "00:15",
-   "incerteza_min": 90,
-   "publico_estimado": null,
-   "fonte": "https://www.ticket360.com.br/evento/34258/ingressos-para-victor-e-leo-turne-essencia",
-   "origem": "ticket360",
-   "regra": "abertura",
-   "lat": -23.678247,
-   "lng": -46.698925
   },
   {
    "nome": "Lionel Richie (Sala São Paulo)",
@@ -131,6 +83,22 @@
    "regra": "abertura",
    "lat": -23.679257,
    "lng": -46.694645
+  },
+  {
+   "nome": "Carol Biazin - Odeio Muito a Despedida",
+   "local": "Espaço Unimed",
+   "endereco": "Rua Tagipuru, 795, Barra Funda, São Paulo",
+   "tipo": "show",
+   "data": "2026-12-20",
+   "inicio": "20:00",
+   "fim_estimado": "00:15",
+   "incerteza_min": 90,
+   "publico_estimado": 8000,
+   "fonte": "https://www.espacounimed.com.br/agenda-de-shows/",
+   "origem": "semana",
+   "regra": "abertura",
+   "lat": -23.528041,
+   "lng": -46.668013
   },
   {
    "nome": "Miles Davis 100 anos",
@@ -198,7 +166,7 @@
   }
  ],
  "geocodificacao": {
-  "com_local": 12,
+  "com_local": 10,
   "sem_local": 0
  }
 }
