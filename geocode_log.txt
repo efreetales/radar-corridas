@@ -1,10 +1,1 @@
-OK    Gato Galáctico - Natal na Vila Láctea | Rua Bragança Paulista, Granja Julieta, Santo Amaro, São Paulo, Região 
-OK    Supercombo | Cine Joia, 82, Praça Carlos Gomes, Glicério, Sé, São Paulo, Região Sud
-OK    LaB.C - Balé da Cidade | Centro Cultural São Paulo, 1000, Rua Vergueiro, Paraíso, Liberdade, Sã
-OK    Lionel Richie (Sala São Paulo) | Sala São Paulo, 16, Praça Júlio Prestes, Campos Elísios, Santa Cecília
-OK    Victor & Leo | Condomínio São Paulo Headquarters, 22833, Avenida das Nações Unidas, V
-OK    Carol Biazin - Odeio Muito a Despedida | Espaço Unimed, 795, Rua Tagipuru, Barra Funda, São Paulo, Região Sudes
-OK    Miles Davis 100 anos | Conjunto Nacional, 2073, Avenida Paulista, Consolação, São Paulo, Regi
-OK    Luan Santana - Registro Histórico | Mercado Livre Arena Pacaembu, Praça Charles Miller, Pacaembu, Consolaç
-OK    Festa do Branco: Nattan e Léo Foguete | 774, Avenida Francisco Matarazzo, Barra Funda, São Paulo, Região Sudes
-com local: 10  sem local: 0
+com local: 1  sem local: 0
