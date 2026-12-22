@@ -1,5 +1,5 @@
-Agenda 2026-12-21 (rodou 2026-12-21 15:51)
-Ticket360: 1 de hoje
+Agenda 2026-12-21 (rodou 2026-12-21 22:17)
+Ticket360: 0 de hoje
 Sympla: 0 de hoje (1 páginas, total 0)
 semana.json: 0 de hoje
-Total: 1 {'ticket360': 1}
+Nenhum evento encontrado; mantendo o arquivo anterior
