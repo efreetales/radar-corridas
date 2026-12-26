@@ -1,23 +1,23 @@
 {
- "gerado_em": "2026-12-23T13:29:47-03:00",
- "data": "2026-12-23",
+ "gerado_em": "2026-12-26T12:39:02-03:00",
+ "data": "2026-12-26",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
   {
-   "nome": "Livinho Fazer Falta Tour",
-   "local": "Espaço Unimed",
-   "endereco": "Rua Tagipuru, 795, São Paulo",
-   "tipo": "show",
-   "data": "2026-12-23",
-   "inicio": "21:00",
-   "fim_estimado": "01:15",
-   "incerteza_min": 90,
+   "nome": "Sorriso Maroto",
+   "local": "Juventus Live Hall",
+   "endereco": "Rua Juventus, 690, São Paulo",
+   "tipo": "festa",
+   "data": "2026-12-26",
+   "inicio": "22:00",
+   "fim_estimado": "04:00",
+   "incerteza_min": 120,
    "publico_estimado": null,
-   "fonte": "https://www.ticket360.com.br/evento/34033/ingressos-para-livinho-fazer-falta-tour",
+   "fonte": "https://www.ticket360.com.br/evento/34572/ingressos-para-sorriso-maroto",
    "origem": "ticket360",
-   "regra": "abertura",
-   "lat": -23.527601,
-   "lng": -46.667879
+   "regra": "festa",
+   "lat": -23.572155,
+   "lng": -46.589
   }
  ],
  "geocodificacao": {
