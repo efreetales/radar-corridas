@@ -1,1 +1,3 @@
-com local: 1  sem local: 0
+OK    O Quebra-Nozes | 2041, Avenida Presidente Juscelino Kubitschek, Vila Olímpia, Itaim Bib
+FALHA Tiee (pagode) | São Paulo
+com local: 1  sem local: 1
