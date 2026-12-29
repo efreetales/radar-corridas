@@ -1,3 +1,4 @@
-OK    O Quebra-Nozes | 2041, Avenida Presidente Juscelino Kubitschek, Vila Olímpia, Itaim Bib
-FALHA Tiee (pagode) | São Paulo
-com local: 1  sem local: 1
+FALHA Arlindinho e banda | Av. Paulista, São Paulo
+FALHA Réveillon Svrvrv | Centro, São Paulo
+OK    Química | 110, Rua Major Sertório, Vila Buarque, República, São Paulo, Região Su
+com local: 1  sem local: 2
