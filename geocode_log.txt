@@ -1,4 +1,3 @@
-FALHA Arlindinho e banda | Av. Paulista, São Paulo
-FALHA Réveillon Svrvrv | Centro, São Paulo
-OK    Química | 110, Rua Major Sertório, Vila Buarque, República, São Paulo, Região Su
-com local: 1  sem local: 2
+OK    Sorriso Maroto | Avenida Salim Antônio Curiati, Vila Géa, Campo Grande, São Paulo, Regi
+OK    Bogotá - Un Baile Latino | 110, Rua Major Sertório, Vila Buarque, República, São Paulo, Região Su
+com local: 2  sem local: 0
