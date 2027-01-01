@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T14:06:46-03:00",
+ "gerado_em": "2026-12-31T21:17:20-03:00",
  "data": "2026-12-31",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
@@ -32,8 +32,8 @@
    "fonte": "https://www.dci.com.br/dci-sp/reveillon-2027-na-paulista-tera-jao-joelma-e-pericles-veja-horarios-e-festas-famosas-em-sp/",
    "origem": "semana",
    "regra": "show",
-   "lat": -23.566751,
-   "lng": -46.650002,
+   "lat": -23.561238,
+   "lng": -46.656611,
    "local_aproximado": true
   },
   {
@@ -80,8 +80,8 @@
    "fonte": "https://www.dci.com.br/dci-sp/reveillon-2027-na-paulista-tera-jao-joelma-e-pericles-veja-horarios-e-festas-famosas-em-sp/",
    "origem": "semana",
    "regra": "festa",
-   "lat": -23.556095,
-   "lng": -46.662265,
+   "lat": -23.55686,
+   "lng": -46.661412,
    "local_aproximado": true
   },
   {
@@ -176,8 +176,8 @@
    "fonte": "https://baressp.com.br/shows/reveillon-sheraton-sp-2027-tera-open-bar-premium-open-food-e-queima-de-fogos-em-sao-paulo",
    "origem": "semana",
    "regra": "festa",
-   "lat": -23.613393,
-   "lng": -46.698588,
+   "lat": -23.611289,
+   "lng": -46.698107,
    "local_aproximado": true
   },
   {
