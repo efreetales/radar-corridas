@@ -1,2 +1,5 @@
-FALHA Let's Dance | São Paulo
-com local: 0  sem local: 1
+OK    Divas Pop - Especial Anitta | 1838, Rua Cardeal Arcoverde, Vila Madalena, Pinheiros, São Paulo, Regi
+FALHA Rebobinights Summer Eletro Bichas | Mooca, São Paulo
+OK    Summer Hits | 110, Rua Major Sertório, Vila Buarque, República, São Paulo, Região Su
+OK    Central apresenta TH4YS | Central 1926, 137, Praça da Bandeira, República, São Paulo, Região Sud
+com local: 3  sem local: 1

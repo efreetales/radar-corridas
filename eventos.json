@@ -1,26 +1,74 @@
 {
- "gerado_em": "2027-01-01T21:35:34-03:00",
- "data": "2027-01-01",
+ "gerado_em": "2027-01-02T13:10:21-03:00",
+ "data": "2027-01-02",
  "observacao": "Gerado automaticamente (Ticket360, Sympla e revisão semanal). Saída estimada pelas regras de tools/casas.json.",
  "eventos": [
   {
-   "nome": "Let's Dance",
-   "local": "Tarot Bar",
-   "endereco": "São Paulo",
+   "nome": "Divas Pop - Especial Anitta",
+   "local": "Picles",
+   "endereco": "Rua Cardeal Arcoverde, 1838, Pinheiros, São Paulo",
    "tipo": "festa",
-   "data": "2027-01-01",
+   "data": "2027-01-02",
+   "inicio": "21:00",
+   "fim_estimado": "04:00",
+   "incerteza_min": 120,
+   "publico_estimado": null,
+   "fonte": "https://r.shotgun.live/en/events/divas-pop-especial-anitta-com-dj-nina-hit-2027-01-02",
+   "origem": "semana",
+   "regra": "festa",
+   "lat": -23.561951,
+   "lng": -46.689006
+  },
+  {
+   "nome": "Rebobinights Summer Eletro Bichas",
+   "local": "Parque da Mooca",
+   "endereco": "Mooca, São Paulo",
+   "tipo": "festa",
+   "data": "2027-01-02",
+   "inicio": "22:00",
+   "fim_estimado": "04:00",
+   "incerteza_min": 120,
+   "publico_estimado": null,
+   "fonte": "https://shotgun.live/en/events/rebobinights-summer-eletro-bichas-2027",
+   "origem": "semana",
+   "regra": "festa",
+   "sem_local": true
+  },
+  {
+   "nome": "Summer Hits",
+   "local": "Tokyo",
+   "endereco": "Rua Major Sertório, 110, Vila Buarque, São Paulo",
+   "tipo": "festa",
+   "data": "2027-01-02",
    "inicio": "23:00",
    "fim_estimado": "04:30",
    "incerteza_min": 120,
    "publico_estimado": null,
-   "fonte": "https://n4u.app/events/768723bd791a4a419f4540d5",
+   "fonte": "https://2sp.com.br/eventos/summer-hits/",
    "origem": "semana",
    "regra": "festa",
-   "sem_local": true
+   "lat": -23.545413,
+   "lng": -46.645115
+  },
+  {
+   "nome": "Central apresenta TH4YS",
+   "local": "Central 1926",
+   "endereco": "Praça da Bandeira, 137, Centro, São Paulo",
+   "tipo": "festa",
+   "data": "2027-01-02",
+   "inicio": "23:00",
+   "fim_estimado": "04:30",
+   "incerteza_min": 120,
+   "publico_estimado": null,
+   "fonte": "https://2sp.com.br/eventos/central-apresenta-th4ys-central-1926-2027-01-02/",
+   "origem": "semana",
+   "regra": "festa",
+   "lat": -23.550038,
+   "lng": -46.638592
   }
  ],
  "geocodificacao": {
-  "com_local": 0,
+  "com_local": 3,
   "sem_local": 1
  }
 }
